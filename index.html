@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zahir Acosta De La Asunción · Backend &amp; Data Engineering</title>
+<meta name="description" content="Portfolio of Zahir Acosta De La Asunción: backend and data engineering with Python, FastAPI and PostgreSQL. Systems Engineering + Mathematics at Universidad del Norte.">
+<meta property="og:title" content="Zahir Acosta De La Asunción · Backend & Data Engineering">
+<meta property="og:description" content="Python · FastAPI · PostgreSQL · TypeScript. Open to junior remote roles from Colombia.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230d1117'/><text x='50' y='66' font-size='54' text-anchor='middle' fill='%237ee787' font-family='monospace'>&gt;_</text></svg>">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --green: #7ee787; --blue: #79c0ff; --purple: #d2a8ff; --orange: #ffa657;
+    --mono: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  nav .brand { font-family: var(--mono); color: var(--green); font-weight: 600; }
+  nav .links { display: flex; gap: 18px; font-family: var(--mono); font-size: 14px; }
+  nav .links a { color: var(--muted); }
+  nav .links a:hover { color: var(--text); text-decoration: none; }
+  .lang { background: none; border: 1px solid var(--line); color: var(--muted); font: 13px var(--mono); padding: 3px 9px; border-radius: 6px; cursor: pointer; }
+  .lang:hover { color: var(--text); border-color: var(--muted); }
+
+  header { padding: 72px 0 40px; }
+  .term { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .term-bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  .term-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; }
+  .term-bar i:nth-child(2) { background: #ffbd2e; } .term-bar i:nth-child(3) { background: #27c93f; }
+  .term-bar span { margin-left: 10px; font: 12px var(--mono); color: var(--muted); }
+  .term-body { padding: 22px 24px 26px; font-family: var(--mono); font-size: 15px; }
+  .prompt { color: var(--green); } .path { color: var(--blue); }
+  .cursor { display: inline-block; width: 9px; height: 18px; background: var(--green); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  h1 { font: 700 clamp(30px, 5vw, 48px)/1.15 var(--sans); margin: 18px 0 10px; }
+  .role { color: var(--purple); font-size: clamp(16px, 2.4vw, 20px); margin: 0 0 14px; }
+  .lead { color: var(--muted); max-width: 720px; font-family: var(--sans); font-size: 17px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; font-family: var(--sans); }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 14px; }
+  .btn.primary { background: #238636; border-color: #2ea043; }
+  .btn:hover { text-decoration: none; border-color: var(--muted); }
+  .status { margin-top: 18px; font-size: 14px; color: var(--green); }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font: 600 14px var(--mono); color: var(--green); margin: 0 0 22px; letter-spacing: .02em; }
+  h2::before { content: "$ "; color: var(--muted); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
+  .card:hover { border-color: #8b949e80; transform: translateY(-2px); }
+  .card.featured { grid-column: 1 / -1; }
+  .card .kind { font: 12px var(--mono); color: var(--orange); margin-bottom: 6px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .card ul { margin: 0 0 14px; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+  .card ul li { margin-bottom: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .tags span { font: 12px var(--mono); color: var(--blue); background: #388bfd1a; border: 1px solid #388bfd33; padding: 2px 8px; border-radius: 999px; }
+  .card .links { display: flex; gap: 14px; margin-top: 14px; font: 13px var(--mono); }
+
+  .timeline { display: grid; gap: 16px; }
+  .job { display: grid; grid-template-columns: 170px 1fr; gap: 18px; }
+  .job .when { font: 13px var(--mono); color: var(--muted); padding-top: 3px; }
+  .job h3 { margin: 0; font-size: 17px; }
+  .job .org { color: var(--purple); font-size: 14.5px; margin-bottom: 6px; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+
+  .stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .stack div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .stack b { display: block; font: 600 13px var(--mono); color: var(--orange); margin-bottom: 8px; }
+  .stack span { color: var(--muted); font-size: 14.5px; }
+
+  .certs { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; overflow-x: auto; }
+  .certs div { white-space: nowrap; padding: 2px 0; }
+  .ok { color: var(--green); } .wip { color: var(--orange); } .dim { color: var(--muted); }
+
+  .edu { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font: 13px var(--mono); }
+  footer .row { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; }
+
+  @media (max-width: 640px) {
+    nav .links { display: none; }
+    .job { grid-template-columns: 1fr; gap: 4px; }
+    header { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">~/zahir</a>
+    <div class="links">
+      <a href="#projects" data-i18n="nav_projects">projects</a>
+      <a href="#experience" data-i18n="nav_exp">experience</a>
+      <a href="#stack">stack</a>
+      <a href="#certs" data-i18n="nav_certs">certs</a>
+      <a href="#contact" data-i18n="nav_contact">contact</a>
+    </div>
+    <button class="lang" id="lang" aria-label="Cambiar idioma / Switch language">ES</button>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>zahir@maxtrosy: ~</span></div>
+      <div class="term-body">
+        <div><span class="prompt">zahir@maxtrosy</span>:<span class="path">~</span>$ whoami</div>
+        <h1>Zahir Acosta De La Asunción</h1>
+        <p class="role" data-i18n="role">Backend &amp; Data Engineering · Full-Stack Developer</p>
+        <p class="lead" data-i18n="lead">I build backend services and data-heavy applications with Python, FastAPI and PostgreSQL, and I care about the parts most people skip: migrations, idempotency, atomic transactions and tests. I study Systems &amp; Computing Engineering and Mathematics at Universidad del Norte (GPA 4.1/5.0), so graphs, optimization and probability show up in my code.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects" data-i18n="cta_projects">See projects</a>
+          <a class="btn" href="https://github.com/maxtrosy" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/zahiracosta" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="mailto:zacostadelaasuncion@gmail.com">Email</a>
+        </div>
+        <div class="status"><span class="dim">$ echo $STATUS</span><br><span data-i18n="status">open to junior backend / data / full-stack roles · remote from Colombia (UTC-5)</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>ls ~/projects --sort=impact</h2>
+    <div class="grid">
+
+      <article class="card featured">
+        <div class="kind" data-i18n="k_solo">solo project · deployed</div>
+        <h3>AquaGuardian v2</h3>
+        <p data-i18n="aqua_p">Water-quality monitoring platform: data ingestion, processing and storage, anomaly detection and a web dashboard.</p>
+        <ul>
+          <li data-i18n="aqua_1">53 REST endpoints in FastAPI documented with OpenAPI; 10 PostgreSQL data models with SQLAlchemy and Alembic migrations.</li>
+          <li data-i18n="aqua_2">Hybrid anomaly detection over six water-quality indicators: a PyTorch autoencoder that runs locally, plus a rules engine as the production fallback.</li>
+          <li data-i18n="aqua_3">Test suite grown from 33 to 60 passing tests; Docker Compose; deployed on Render, Vercel and Neon.</li>
+        </ul>
+        <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span><span>PyTorch</span><span>React</span><span>TypeScript</span><span>Docker</span></div>
+        <div class="links"><a href="https://aquaguardian-v2.vercel.app" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/maxtrosy/aquaguardian-v2" target="_blank" rel="noopener">code ↗</a></div>
+      </article>
+
+      <article class="card featured">
+        <div class="kind" data-i18n="k_arkad">team of ~11 · in production · OpenLab, Universidad del Norte</div>
+        <h3>ARKAD V3</h3>
+        <p data-i18n="arkad_p">Institutional platform for registering and grading the Systems Engineering Feria Gamer, built under Scrum with pull requests and code review.</p>
+        <ul>
+          <li data-i18n="arkad_1">22 merged pull requests (5 backend, 17 frontend): juror management end to end, ranking and tie-breaker logic, auto-refreshing assignments panel.</li>
+          <li data-i18n="arkad_2">5 Prisma/PostgreSQL migrations; idempotent requests and atomic transactions for game likes; Excel exports and Jest tests.</li>
+        </ul>
+        <div class="tags"><span>NestJS</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Jest</span><span>React 19</span></div>
+        <div class="links"><a href="https://github.com/djromerom/gamerlab_back_2295_2" target="_blank" rel="noopener">backend ↗</a><a href="https://github.com/djromerom/gamerlab_front_2295_2" target="_blank" rel="noopener">frontend ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind" data-i18n="k_team">academic team project</div>
+        <h3>Internship Lifecycle Platform</h3>
+        <p data-i18n="ilp_p">Full-stack modular monolith that manages internships from posting to closure: Argon2id passwords, revocable server-side sessions, role- and relationship-based access, audit trail.</p>
+        <div class="tags"><span>FastAPI</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>pytest</span><span>Playwright</span></div>
+        <div class="links"><a href="https://internship-lifecycle-platform.vercel.app" target="_blank" rel="noopener">demo ↗</a><a href="https://github.com/maxtrosy/internship-lifecycle-platform" target="_blank" rel="noopener">code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind" data-i18n="k_course">course project</div>
+        <h3>Actividad Microservicios</h3>
+        <p data-i18n="ms_p">Web platform that packages user-submitted code into Docker containers and exposes it as HTTP microservices.</p>
+        <div class="tags"><span>Python</span><span>Docker</span><span>microservices</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/Actividad_Microservicios" target="_blank" rel="noopener">code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind" data-i18n="k_course">course project</div>
+        <h3>MPI Word Counting Lab</h3>
+        <p data-i18n="mpi_p">Parallel word counting over a text corpus with MPI, comparing static distribution against size-balanced distribution.</p>
+        <div class="tags"><span>Python</span><span>mpi4py</span><span>parallel computing</span><span>Bash</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/mpi-word-counting-lab" target="_blank" rel="noopener">code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind" data-i18n="k_course">course project</div>
+        <h3>Simulated Operating System</h3>
+        <p data-i18n="os_p">OS simulator: processes, CPU scheduling algorithms, memory management and a console interface, with unit tests.</p>
+        <div class="tags"><span>Python</span><span>operating systems</span><span>CPU scheduling</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/sistema-operativo-simulado" target="_blank" rel="noopener">code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind" data-i18n="k_personal">personal project</div>
+        <h3>Grafo Algoritmos Web</h3>
+        <p data-i18n="graph_p">Interactive visualizer for graph algorithms, with a Python backend.</p>
+        <div class="tags"><span>React</span><span>Vite</span><span>Cytoscape.js</span><span>Flask</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/grafo-algoritmos-web" target="_blank" rel="noopener">code ↗</a></div>
+      </article>
+
+      <article class="card">
+        <div class="kind" data-i18n="k_zoo">academic team project · LABIFY</div>
+        <h3>ZOOLINGUA</h3>
+        <p data-i18n="zoo_p">Literacy app for children built by a team of five in Flutter; tested with 15 children.</p>
+        <div class="tags"><span>Flutter</span><span>Dart</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/zoolingua" target="_blank" rel="noopener">code ↗</a></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>cat ~/experience.log</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">Jun 2026 – Oct 2026</div>
+        <div>
+          <h3 data-i18n="out_t">Code Expert, LATAM (AI Code Evaluation and QA)</h3>
+          <div class="org">Outlier · Remote</div>
+          <ul>
+            <li data-i18n="out_1">Evaluated AI-generated code and model reasoning against structured rubrics: correctness, edge cases, instruction compliance.</li>
+            <li data-i18n="out_2">Designed prompts and test scenarios to stress-test models and surface failures.</li>
+            <li data-i18n="out_3">Technical QA mainly in Python; reviewed Java, C++, SQL and Docker solutions.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when" data-i18n="arkad_when">First semester 2026</div>
+        <div>
+          <h3 data-i18n="arkad_t">Full-Stack Developer (Volunteer)</h3>
+          <div class="org">ARKAD V3 · OpenLab, Universidad del Norte</div>
+          <ul>
+            <li data-i18n="arkad_e1">Backend and frontend work on a production platform with a ~11-developer Scrum team: migrations, transactions, ranking logic, juror management, Jest tests.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>tree ~/stack -L 1</h2>
+    <div class="stack">
+      <div><b>languages/</b><span>Python · SQL · TypeScript · JavaScript · Java <span data-i18n="academic">(academic)</span> · Dart</span></div>
+      <div><b>backend/</b><span>FastAPI · REST API design · OpenAPI · SQLAlchemy · Alembic · Prisma · NestJS · JWT/RBAC</span></div>
+      <div><b>data/</b><span>PostgreSQL · relational modeling · Pandas · NumPy · PyTorch · Scikit-learn</span></div>
+      <div><b>platforms/</b><span>Apache Kafka · Neo4j / Cypher · Oracle Cloud (OCI) · AWS <span data-i18n="certlevel">(certification level)</span></span></div>
+      <div><b>testing_devops/</b><span>pytest · Jest · Playwright · Git · GitHub Actions · Docker Compose · Render · Vercel</span></div>
+      <div><b>frontend/</b><span>React · Vite · TailwindCSS · Cytoscape.js</span></div>
+      <div><b>ai/</b><span data-i18n="ai_stack">AI code and model evaluation · adversarial prompts · agentic coding with Claude Code and the Claude API</span></div>
+      <div><b>linux/</b><span data-i18n="linux_stack">daily terminal use · Kali Linux, Metasploit, Wireshark (familiarity)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <h2>cat /etc/certifications</h2>
+    <div class="certs">
+      <div><span class="ok">[ ok ]</span> Neo4j Certified Professional <span class="dim">............... Neo4j GraphAcademy · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> Neo4j Graph Data Science Certification <span class="dim">..... Neo4j GraphAcademy · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> OCI Foundations Associate (1Z0-1085-26) <span class="dim">.... Oracle · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> Apache Kafka Fundamentals Accreditation <span class="dim">.... Confluent · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> Software Engineer + SQL (Advanced) <span class="dim">......... HackerRank · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> Cloud Fundamentals <span class="dim">......................... Atlassian · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> Claude Code in Action · Claude API <span class="dim">......... Anthropic Academy · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> AWS Cloud Essentials · Planning a GenAI Project <span class="dim">AWS Skill Builder · 2026</span></div>
+      <div><span class="ok">[ ok ]</span> EF SET English C1 (68/100) <span class="dim">................. EF · 2023</span></div>
+      <div><span class="wip">[ .. ]</span> DP-700 Fabric Data Engineer Associate <span class="dim">...... Microsoft · in progress</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>cat ~/education</h2>
+    <div class="edu">
+      <div class="card">
+        <div class="kind">2023 – 2027 · Universidad del Norte</div>
+        <h3 data-i18n="edu1_t">B.Sc. Systems and Computing Engineering</h3>
+        <p data-i18n="edu1_p">In progress, expected Nov 2027. GPA 4.1/5.0. Software Engineering, Data Structures, Algorithms.</p>
+      </div>
+      <div class="card">
+        <div class="kind">2024 – 2028 · Universidad del Norte</div>
+        <h3 data-i18n="edu2_t">B.Sc. Mathematics (double degree)</h3>
+        <p data-i18n="edu2_p">In progress, expected Dec 2028. GPA 4.1/5.0. Linear Algebra, Probability and Statistics, Optimization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="row">
+      <a href="mailto:zacostadelaasuncion@gmail.com">zacostadelaasuncion@gmail.com</a>
+      <a href="https://github.com/maxtrosy" target="_blank" rel="noopener">github.com/maxtrosy</a>
+      <a href="https://www.linkedin.com/in/zahiracosta" target="_blank" rel="noopener">linkedin.com/in/zahiracosta</a>
+    </div>
+    <div><span data-i18n="foot">Barranquilla, Colombia · UTC-5 · Spanish (native), English (C1), German (beginner)</span></div>
+    <div class="dim" style="margin-top:8px">$ exit 0</div>
+  </div>
+</footer>
+
+<script>
+const ES = {
+  nav_projects: "proyectos", nav_exp: "experiencia", nav_certs: "certificados", nav_contact: "contacto",
+  role: "Ingeniería Backend y de Datos · Desarrollador Full-Stack",
+  lead: "Construyo servicios backend y aplicaciones con muchos datos usando Python, FastAPI y PostgreSQL, y cuido lo que muchos se saltan: migraciones, idempotencia, transacciones atómicas y pruebas. Estudio Ingeniería de Sistemas y Computación y Matemáticas en la Universidad del Norte (promedio 4.1/5.0), así que los grafos, la optimización y la probabilidad aparecen en mi código.",
+  cta_projects: "Ver proyectos",
+  status: "abierto a roles junior de backend / datos / full-stack · remoto desde Colombia (UTC-5)",
+  k_solo: "proyecto individual · desplegado",
+  aqua_p: "Plataforma de monitoreo de calidad del agua: ingesta, procesamiento y persistencia de datos, detección de anomalías y dashboard web.",
+  aqua_1: "53 endpoints REST en FastAPI documentados con OpenAPI; 10 modelos de datos en PostgreSQL con SQLAlchemy y migraciones Alembic.",
+  aqua_2: "Detección híbrida de anomalías sobre seis indicadores de calidad del agua: autoencoder PyTorch ejecutado localmente y motor de reglas de respaldo en producción.",
+  aqua_3: "Pruebas ampliadas de 33 a 60 exitosas; Docker Compose; despliegue en Render, Vercel y Neon.",
+  k_arkad: "equipo de ~11 · en producción · OpenLab, Universidad del Norte",
+  arkad_p: "Plataforma institucional para el registro y la calificación de la Feria Gamer de Ingeniería de Sistemas, desarrollada con Scrum, pull requests y revisión de código.",
+  arkad_1: "22 pull requests integrados (5 de backend, 17 de frontend): gestión de jurados de extremo a extremo, lógica de rankings y desempates, panel de asignaciones con actualización automática.",
+  arkad_2: "5 migraciones Prisma/PostgreSQL; solicitudes idempotentes y transacciones atómicas para los likes; exportaciones a Excel y pruebas con Jest.",
+  k_team: "proyecto académico en equipo",
+  ilp_p: "Monolito modular full-stack que gestiona prácticas desde la publicación hasta el cierre: contraseñas Argon2id, sesiones revocables del lado del servidor, autorización por roles y relaciones, auditoría.",
+  k_course: "proyecto de curso",
+  ms_p: "Plataforma web que empaqueta código del usuario en contenedores Docker y lo expone como microservicios HTTP.",
+  mpi_p: "Conteo paralelo de palabras sobre un corpus con MPI, comparando distribución estática contra distribución balanceada por tamaño.",
+  os_p: "Simulador de sistema operativo: procesos, algoritmos de planificación de CPU, gestión de memoria e interfaz por consola, con pruebas unitarias.",
+  k_personal: "proyecto personal",
+  graph_p: "Visualizador interactivo de algoritmos de grafos, con backend en Python.",
+  k_zoo: "proyecto académico en equipo · LABIFY",
+  zoo_p: "App de lectoescritura para niños hecha por un equipo de cinco en Flutter; probada con 15 niños.",
+  out_t: "Code Expert, LATAM (Evaluación de código de IA y QA)",
+  out_1: "Evalué código generado por IA y razonamiento de modelos con rúbricas: corrección, casos límite y cumplimiento de instrucciones.",
+  out_2: "Diseñé prompts y escenarios de prueba para estresar modelos y detectar fallas.",
+  out_3: "QA técnico principalmente en Python; revisé soluciones en Java, C++, SQL y Docker.",
+  arkad_when: "Primer semestre 2026",
+  arkad_t: "Desarrollador Full-Stack (Voluntario)",
+  arkad_e1: "Trabajo de backend y frontend en una plataforma en producción con un equipo Scrum de ~11 desarrolladores: migraciones, transacciones, lógica de rankings, gestión de jurados, pruebas con Jest.",
+  academic: "(académico)", certlevel: "(nivel certificación)",
+  ai_stack: "evaluación de código y modelos de IA · prompts adversariales · programación agéntica con Claude Code y la API de Claude",
+  linux_stack: "uso diario de terminal · Kali Linux, Metasploit, Wireshark (familiaridad)",
+  edu1_t: "Ingeniería de Sistemas y Computación",
+  edu1_p: "En curso, graduación esperada: nov. 2027. Promedio 4.1/5.0. Ing. de Software, Estructuras de Datos, Algoritmos.",
+  edu2_t: "Matemáticas (doble programa)",
+  edu2_p: "En curso, graduación esperada: dic. 2028. Promedio 4.1/5.0. Álgebra Lineal, Probabilidad y Estadística, Optimización.",
+  foot: "Barranquilla, Colombia · UTC-5 · Español (nativo), inglés (C1), alemán (principiante)"
+};
+const EN = {};
+document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
+function setLang(lang) {
+  const dict = lang === 'es' ? ES : EN;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.innerHTML = v; });
+  document.documentElement.lang = lang;
+  document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+document.getElementById('lang').addEventListener('click', () => setLang(document.documentElement.lang === 'es' ? 'en' : 'es'));
+let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+if (saved === 'es' || (!saved && navigator.language && navigator.language.startsWith('es'))) setLang('es');
+</script>
+</body>
+</html>
