@@ -150,6 +150,19 @@
       </article>
 
       <article class="card featured">
+        <div class="kind" data-i18n="k_baq">solo project · data engineering + optimization</div>
+        <h3>Barranquilla Crash-Response Optimizer</h3>
+        <p data-i18n="baq_p">Where should a city place 5 response units so the most severe crashes are reachable within 4 minutes? Answered with Barranquilla's open crash data, OpenStreetMap and integer programming.</p>
+        <ul>
+          <li data-i18n="baq_1">Idempotent pipeline over 28,865 official crash records (2018–2026): Socrata API → PostgreSQL/PostGIS → dbt tests; 82.2% of addresses geocoded to OpenStreetMap intersections, with an explicit reason for every failure.</li>
+          <li data-i18n="baq_2">Maximal covering location model (mixed-integer program, SciPy/HiGHS) with empirical-Bayes risk weights: 5 units cover 78–82% of weighted demand within 4 minutes; every solve proven optimal.</li>
+          <li data-i18n="baq_3">Out-of-sample check on 2025–2026 crashes: 76–81% coverage versus 36–43% for random placement; 42 pytest tests, mypy and GitHub Actions CI.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>PostGIS</span><span>dbt</span><span>OSMnx</span><span>SciPy / HiGHS</span><span>Streamlit</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/baq-crash-response-optimizer" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/maxtrosy/baq-crash-response-optimizer/blob/main/docs/results.md" target="_blank" rel="noopener">results ↗</a></div>
+      </article>
+
+      <article class="card featured">
         <div class="kind" data-i18n="k_arkad">team of ~11 · in production · OpenLab, Universidad del Norte</div>
         <h3>ARKAD V3</h3>
         <p data-i18n="arkad_p">Institutional platform for registering and grading the Systems Engineering Feria Gamer, built under Scrum with pull requests and code review.</p>
@@ -315,6 +328,11 @@ const ES = {
   cta_projects: "Ver proyectos",
   status: "abierto a roles junior de backend / datos / full-stack · remoto desde Colombia (UTC-5)",
   k_solo: "proyecto individual · desplegado",
+  k_baq: "proyecto individual · ingeniería de datos + optimización",
+  baq_p: "¿Dónde ubicar 5 unidades de respuesta para que los siniestros más graves queden a menos de 4 minutos? Resuelto con los datos abiertos de accidentalidad de Barranquilla, OpenStreetMap y programación entera.",
+  baq_1: "Pipeline idempotente sobre 28.865 registros oficiales de siniestros (2018–2026): API Socrata → PostgreSQL/PostGIS → pruebas dbt; 82,2% de las direcciones geocodificadas a intersecciones de OpenStreetMap, con motivo explícito para cada fallo.",
+  baq_2: "Modelo de máxima cobertura (programación entera mixta, SciPy/HiGHS) con riesgo bayesiano empírico: 5 unidades cubren el 78–82% de la demanda ponderada en 4 minutos; todas las soluciones son óptimas probadas.",
+  baq_3: "Validación fuera de muestra con siniestros de 2025–2026: 76–81% de cobertura frente a 36–43% con ubicación aleatoria; 42 pruebas pytest, mypy y CI con GitHub Actions.",
   aqua_p: "Plataforma de monitoreo de calidad del agua: ingesta, procesamiento y persistencia de datos, detección de anomalías y dashboard web.",
   aqua_1: "53 endpoints REST en FastAPI documentados con OpenAPI; 10 modelos de datos en PostgreSQL con SQLAlchemy y migraciones Alembic.",
   aqua_2: "Detección híbrida de anomalías sobre seis indicadores de calidad del agua: autoencoder PyTorch ejecutado localmente y motor de reglas de respaldo en producción.",
