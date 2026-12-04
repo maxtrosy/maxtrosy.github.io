@@ -163,6 +163,19 @@
       </article>
 
       <article class="card featured">
+        <div class="kind" data-i18n="k_cpm">solo project · data engineering · lakehouse</div>
+        <h3>Colombian Power-Market Lakehouse</h3>
+        <p data-i18n="cpm_p">How do El Niño episodes line up with Colombia&#39;s electricity spot price? A bronze/silver/gold lakehouse over 12 years of public XM market data answers it.</p>
+        <ul>
+          <li data-i18n="cpm_1">Catalog-driven XM API ingestion in bounded windows with retries and a load audit: 846 windows from 2015 to 2026, 0 failures; idempotent Delta Lake MERGE into 618,265 silver events with 0 duplicate keys.</li>
+          <li data-i18n="cpm_2">Gold marts in dbt-duckdb (5 models, 6 data tests), Dagster orchestration and a Redpanda/Kafka replay under a JSON Schema contract; 17 pytest tests, ruff and strict mypy in CI.</li>
+          <li data-i18n="cpm_3">Monthly spot price vs NOAA&#39;s El Niño index: r = 0.51; 441 COP/kWh on average in El Niño months vs 189 in La Niña (nominal). A weekly naive baseline (3.8% MAPE) beat a calendar-feature demand model (17.2%).</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Delta Lake</span><span>dbt</span><span>DuckDB</span><span>Dagster</span><span>Redpanda / Kafka</span><span>Pandas</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/co-power-market-lakehouse" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/maxtrosy/co-power-market-lakehouse#results-from-a-real-run" target="_blank" rel="noopener">results ↗</a></div>
+      </article>
+
+      <article class="card featured">
         <div class="kind" data-i18n="k_arkad">team of ~11 · in production · OpenLab, Universidad del Norte</div>
         <h3>ARKAD V3</h3>
         <p data-i18n="arkad_p">Institutional platform for registering and grading the Systems Engineering Feria Gamer, built under Scrum with pull requests and code review.</p>
@@ -333,6 +346,11 @@ const ES = {
   baq_1: "Pipeline idempotente sobre 28.865 registros oficiales de siniestros (2018–2026): API Socrata → PostgreSQL/PostGIS → pruebas dbt; 82,2% de las direcciones geocodificadas a intersecciones de OpenStreetMap, con motivo explícito para cada fallo.",
   baq_2: "Modelo de máxima cobertura (programación entera mixta, SciPy/HiGHS) con riesgo bayesiano empírico: 5 unidades cubren el 78–82% de la demanda ponderada en 4 minutos; todas las soluciones son óptimas probadas.",
   baq_3: "Validación fuera de muestra con siniestros de 2025–2026: 76–81% de cobertura frente a 36–43% con ubicación aleatoria; 42 pruebas pytest, mypy y CI con GitHub Actions.",
+  k_cpm: "proyecto individual · ingeniería de datos · lakehouse",
+  cpm_p: "¿Cómo se relacionan los episodios de El Niño con el precio de bolsa de la energía en Colombia? Un lakehouse bronze/silver/gold sobre 12 años de datos públicos de XM lo responde.",
+  cpm_1: "Ingesta de la API de XM guiada por su catálogo, en ventanas acotadas con reintentos y auditoría: 846 ventanas de 2015 a 2026, 0 fallos; MERGE idempotente en Delta Lake con 618.265 eventos silver sin claves duplicadas.",
+  cpm_2: "Marts gold en dbt-duckdb (5 modelos, 6 pruebas de datos), orquestación con Dagster y reproducción en Redpanda/Kafka con contrato JSON Schema; 17 pruebas pytest, ruff y mypy estricto en CI.",
+  cpm_3: "Precio de bolsa mensual vs índice de El Niño de NOAA: r = 0,51; 441 COP/kWh en promedio en meses de El Niño frente a 189 en La Niña (nominal). Una línea base semanal (MAPE 3,8%) superó a un modelo de demanda con variables de calendario (17,2%).",
   aqua_p: "Plataforma de monitoreo de calidad del agua: ingesta, procesamiento y persistencia de datos, detección de anomalías y dashboard web.",
   aqua_1: "53 endpoints REST en FastAPI documentados con OpenAPI; 10 modelos de datos en PostgreSQL con SQLAlchemy y migraciones Alembic.",
   aqua_2: "Detección híbrida de anomalías sobre seis indicadores de calidad del agua: autoencoder PyTorch ejecutado localmente y motor de reglas de respaldo en producción.",
