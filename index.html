@@ -176,6 +176,19 @@
       </article>
 
       <article class="card featured">
+        <div class="kind" data-i18n="k_sec">solo project · data engineering + graphs + statistics</div>
+        <h3>SECOP Procurement Graph</h3>
+        <p data-i18n="sec_p">Which public-procurement patterns in Atlántico deserve a closer look? Colombian SECOP II open data, a contracting graph and transparent statistics flag them as review signals, never as accusations.</p>
+        <ul>
+          <li data-i18n="sec_1">Incremental, watermark-based Socrata loads with a load audit: 188,813 contracts (2019 onward) into PostgreSQL, dbt staging/marts with SCD Type 2 snapshots and tests, orchestrated by Airflow; natural-person IDs HMAC-pseudonymized and a test that scans outputs for raw IDs.</li>
+          <li data-i18n="sec_2">Neo4j graph of 50,375 public entities and contractors with 188,813 award edges; Graph Data Science PageRank, Louvain communities and Node Similarity written back to PostgreSQL.</li>
+          <li data-i18n="sec_3">Benford first-digit test on 188,216 amounts (MAD 0.0095), HHI concentration over 516 entity-years (median 0.18), and single-bidder rates with Benjamini-Hochberg FDR control: 8 of 61 entities flagged. FastAPI endpoints and a Streamlit dashboard.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>dbt</span><span>Neo4j GDS</span><span>Airflow</span><span>FastAPI</span><span>Streamlit</span></div>
+        <div class="links"><a href="https://github.com/maxtrosy/secop-procurement-graph" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/maxtrosy/secop-procurement-graph#results-from-the-reproducible-run-2026-12-05" target="_blank" rel="noopener">results ↗</a></div>
+      </article>
+
+      <article class="card featured">
         <div class="kind" data-i18n="k_arkad">team of ~11 · in production · OpenLab, Universidad del Norte</div>
         <h3>ARKAD V3</h3>
         <p data-i18n="arkad_p">Institutional platform for registering and grading the Systems Engineering Feria Gamer, built under Scrum with pull requests and code review.</p>
@@ -275,7 +288,7 @@
     <div class="stack">
       <div><b>languages/</b><span>Python · SQL · TypeScript · JavaScript · Java <span data-i18n="academic">(academic)</span> · Dart</span></div>
       <div><b>backend/</b><span>FastAPI · REST API design · OpenAPI · SQLAlchemy · Alembic · Prisma · NestJS · JWT/RBAC</span></div>
-      <div><b>data/</b><span>PostgreSQL · relational modeling · Pandas · NumPy · PyTorch · Scikit-learn</span></div>
+      <div><b>data/</b><span>PostgreSQL · relational modeling · dbt · DuckDB · Delta Lake · Airflow · Dagster · Pandas · NumPy · PyTorch · Scikit-learn</span></div>
       <div><b>platforms/</b><span>Apache Kafka · Neo4j / Cypher · Azure Container Apps · Azure Database for PostgreSQL · Oracle Cloud (OCI Architect Associate) · AWS <span data-i18n="certlevel">(certification level)</span></span></div>
       <div><b>testing_devops/</b><span>pytest · Jest · Playwright · Git · GitHub Actions · Docker Compose · Render · Vercel</span></div>
       <div><b>frontend/</b><span>React · Vite · TailwindCSS · vis-network</span></div>
@@ -358,6 +371,11 @@ const ES = {
   cpm_1: "Ingesta de la API de XM guiada por su catálogo, en ventanas acotadas con reintentos y auditoría: 846 ventanas de 2015 a 2026, 0 fallos; MERGE idempotente en Delta Lake con 618.265 eventos silver sin claves duplicadas.",
   cpm_2: "Marts gold en dbt-duckdb (5 modelos, 6 pruebas de datos), orquestación con Dagster y reproducción en Redpanda/Kafka con contrato JSON Schema; 17 pruebas pytest, ruff y mypy estricto en CI.",
   cpm_3: "Precio de bolsa mensual vs índice de El Niño de NOAA: r = 0,51; 441 COP/kWh en promedio en meses de El Niño frente a 189 en La Niña (nominal). Una línea base semanal (MAPE 3,8%) superó a un modelo de demanda con variables de calendario (17,2%).",
+  k_sec: "proyecto individual · ingeniería de datos + grafos + estadística",
+  sec_p: "¿Qué patrones de la contratación pública del Atlántico merecen una revisión más cercana? Datos abiertos de SECOP II, un grafo de contratación y estadística transparente los señalan como alertas para revisar, nunca como acusaciones.",
+  sec_1: "Cargas incrementales desde Socrata con marca de agua y auditoría: 188.813 contratos (desde 2019) en PostgreSQL, staging/marts en dbt con snapshots SCD tipo 2 y pruebas, orquestado con Airflow; cédulas de personas naturales seudonimizadas con HMAC y una prueba que revisa que ningún ID quede expuesto.",
+  sec_2: "Grafo en Neo4j con 50.375 entidades públicas y contratistas y 188.813 relaciones de adjudicación; PageRank, comunidades Louvain y Node Similarity de Graph Data Science escritos de vuelta en PostgreSQL.",
+  sec_3: "Prueba de Benford del primer dígito sobre 188.216 montos (MAD 0,0095), concentración HHI en 516 entidad-años (mediana 0,18) y tasa de oferente único con control FDR de Benjamini-Hochberg: 8 de 61 entidades señaladas. Endpoints en FastAPI y dashboard en Streamlit.",
   aqua_p: "Plataforma de monitoreo de calidad del agua: ingesta, procesamiento y persistencia de datos, detección de anomalías y dashboard web.",
   aqua_1: "53 endpoints REST en FastAPI documentados con OpenAPI; 10 modelos de datos en PostgreSQL con SQLAlchemy y migraciones Alembic.",
   aqua_2: "Detección híbrida de anomalías sobre seis indicadores de calidad del agua: autoencoder PyTorch ejecutado localmente y motor de reglas de respaldo en producción.",
