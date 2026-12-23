@@ -3,425 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zahir Acosta De La Asunción · Backend &amp; Data Engineering</title>
-<meta name="description" content="Portfolio of Zahir Acosta De La Asunción: backend and data engineering with Python, FastAPI and PostgreSQL. Systems Engineering + Mathematics at Universidad del Norte.">
-<meta property="og:title" content="Zahir Acosta De La Asunción · Backend & Data Engineering">
-<meta property="og:description" content="Python · FastAPI · PostgreSQL · TypeScript. Open to junior remote roles from Colombia.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230d1117'/><text x='50' y='66' font-size='54' text-anchor='middle' fill='%237ee787' font-family='monospace'>&gt;_</text></svg>">
-<style>
-  :root {
-    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
-    --green: #7ee787; --blue: #79c0ff; --purple: #d2a8ff; --orange: #ffa657;
-    --mono: ui-monospace, "JetBrains Mono", "Fira Code", Consolas, monospace;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
-  a { color: var(--blue); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  nav .brand { font-family: var(--mono); color: var(--green); font-weight: 600; }
-  nav .links { display: flex; gap: 18px; font-family: var(--mono); font-size: 14px; }
-  nav .links a { color: var(--muted); }
-  nav .links a:hover { color: var(--text); text-decoration: none; }
-  .lang { background: none; border: 1px solid var(--line); color: var(--muted); font: 13px var(--mono); padding: 3px 9px; border-radius: 6px; cursor: pointer; }
-  .lang:hover { color: var(--text); border-color: var(--muted); }
-
-  header { padding: 72px 0 40px; }
-  .term { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
-  .term-bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
-  .term-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; }
-  .term-bar i:nth-child(2) { background: #ffbd2e; } .term-bar i:nth-child(3) { background: #27c93f; }
-  .term-bar span { margin-left: 10px; font: 12px var(--mono); color: var(--muted); }
-  .term-body { padding: 22px 24px 26px; font-family: var(--mono); font-size: 15px; }
-  .prompt { color: var(--green); } .path { color: var(--blue); }
-  .cursor { display: inline-block; width: 9px; height: 18px; background: var(--green); vertical-align: -3px; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  h1 { font: 700 clamp(30px, 5vw, 48px)/1.15 var(--sans); margin: 18px 0 10px; }
-  .role { color: var(--purple); font-size: clamp(16px, 2.4vw, 20px); margin: 0 0 14px; }
-  .lead { color: var(--muted); max-width: 720px; font-family: var(--sans); font-size: 17px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; font-family: var(--sans); }
-  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); font-weight: 600; font-size: 14px; }
-  .btn.primary { background: #238636; border-color: #2ea043; }
-  .btn:hover { text-decoration: none; border-color: var(--muted); }
-  .status { margin-top: 18px; font-size: 14px; color: var(--green); }
-
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  h2 { font: 600 14px var(--mono); color: var(--green); margin: 0 0 22px; letter-spacing: .02em; }
-  h2::before { content: "$ "; color: var(--muted); }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
-  .card:hover { border-color: #8b949e80; transform: translateY(-2px); }
-  .card.featured { grid-column: 1 / -1; }
-  .card .kind { font: 12px var(--mono); color: var(--orange); margin-bottom: 6px; }
-  .card h3 { margin: 0 0 8px; font-size: 19px; }
-  .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
-  .card ul { margin: 0 0 14px; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
-  .card ul li { margin-bottom: 4px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
-  .tags span { font: 12px var(--mono); color: var(--blue); background: #388bfd1a; border: 1px solid #388bfd33; padding: 2px 8px; border-radius: 999px; }
-  .card .links { display: flex; gap: 14px; margin-top: 14px; font: 13px var(--mono); }
-
-  .timeline { display: grid; gap: 16px; }
-  .job { display: grid; grid-template-columns: 170px 1fr; gap: 18px; }
-  .job .when { font: 13px var(--mono); color: var(--muted); padding-top: 3px; }
-  .job h3 { margin: 0; font-size: 17px; }
-  .job .org { color: var(--purple); font-size: 14.5px; margin-bottom: 6px; }
-  .job ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
-
-  .stack { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-  .stack div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-  .stack b { display: block; font: 600 13px var(--mono); color: var(--orange); margin-bottom: 8px; }
-  .stack span { color: var(--muted); font-size: 14.5px; }
-
-  .certs { font-family: var(--mono); font-size: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; overflow-x: auto; }
-  .certs div { white-space: nowrap; padding: 2px 0; }
-  .ok { color: var(--green); } .wip { color: var(--orange); } .dim { color: var(--muted); }
-
-  .edu { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  footer { padding: 40px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font: 13px var(--mono); }
-  footer .row { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; }
-
-  @media (max-width: 640px) {
-    nav .links { display: none; }
-    .job { grid-template-columns: 1fr; gap: 4px; }
-    header { padding-top: 40px; }
-  }
-</style>
+<title>Zahir Acosta De La Asunción | Back end and data engineering</title>
+<meta name="description" content="Back-end services and data pipelines in Python, FastAPI, PostgreSQL and dbt. Four case studies with their architecture, trade-offs, measured results and limits.">
+<meta name="author" content="Zahir Acosta De La Asunción">
+<meta name="theme-color" content="#17191a">
+<link rel="canonical" href="https://maxtrosy.github.io/">
+<link rel="alternate" hreflang="en" href="https://maxtrosy.github.io/">
+<link rel="alternate" hreflang="es" href="https://maxtrosy.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://maxtrosy.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Zahir Acosta De La Asunción">
+<meta property="og:title" content="Zahir Acosta De La Asunción | Back end and data engineering">
+<meta property="og:description" content="Back-end services and data pipelines in Python, FastAPI, PostgreSQL and dbt. Four case studies with their architecture, trade-offs, measured results and limits.">
+<meta property="og:url" content="https://maxtrosy.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:image" content="https://maxtrosy.github.io/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Name of Zahir Acosta De La Asunción next to a map of crash intersections in Barranquilla with five response units">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://maxtrosy.github.io/","url":"https://maxtrosy.github.io/","name":"Zahir Acosta De La Asunción | Back end and data engineering","inLanguage":"en","dateModified":"2026-12-23","mainEntity":{"@id":"https://maxtrosy.github.io/#zahir"}},{"@type":"Person","@id":"https://maxtrosy.github.io/#zahir","name":"Zahir Acosta De La Asunción","url":"https://maxtrosy.github.io/","description":"Back-end services and data pipelines in Python, FastAPI, PostgreSQL and dbt. Four case studies with their architecture, trade-offs, measured results and limits.","sameAs":["https://github.com/maxtrosy","https://www.linkedin.com/in/zahiracosta"],"affiliation":{"@type":"CollegeOrUniversity","name":"Universidad del Norte"},"address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressCountry":"CO"},"knowsAbout":["Python","FastAPI","PostgreSQL","PostGIS","dbt","Data engineering","Graph algorithms","Applied statistics"],"knowsLanguage":["es","en","de"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Microsoft Certified: Fabric Data Engineer Associate","url":"https://learn.microsoft.com/api/credentials/share/en-us/ZahirAcostadelaAsuncion-6958/3595E7BB9036ED20?sharingId=18F3B7C0BF52B0CC"}}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top wrap" aria-label="Main"><a href="#cases">Case studies</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a><a class="lang" href="es/" hreflang="es" lang="es">Español</a></nav>
+<main id="main">
+<div class="hero wrap"><div>
+<h1>Zahir Acosta De La Asunción</h1>
+<p class="lead">I build back-end services and data pipelines in Python, and I measure how well they work.</p>
+<p>FastAPI and PostgreSQL/PostGIS for services, dbt for data models, and graph algorithms or applied statistics when the question needs them. I am in the fourth year of two degrees, Systems Engineering and Mathematics.</p>
+<p>Open to junior remote roles in back end, Python or data, from Barranquilla, Colombia (UTC-5).</p>
+<div class="cta"><a class="btn main" href="mailto:zacostadelaasuncion@gmail.com">Email me</a><a class="btn" href="https://github.com/maxtrosy" rel="me noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/zahiracosta" rel="me noopener">LinkedIn</a></div>
+<p class="cv"><a href="mailto:zacostadelaasuncion@gmail.com?subject=CV%20request">Ask for my CV</a></p>
+</div>
+<figure class="map"><img src="assets/crash-map.svg" width="1000" height="1157" alt="Map of Barranquilla made of thousands of dots, one per intersection with crashes, and five yellow marks for the response units">
+<figcaption>Intersections with crashes in Barranquilla, 10:00 to 16:00. The five yellow units reach the ones joined by a line within 4 minutes: 81.5% of the weighted demand. From the <a href="#crash-response">first case study</a>.</figcaption></figure>
+</div>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">~/zahir</a>
-    <div class="links">
-      <a href="#projects" data-i18n="nav_projects">projects</a>
-      <a href="#experience" data-i18n="nav_exp">experience</a>
-      <a href="#stack">stack</a>
-      <a href="#certs" data-i18n="nav_certs">certs</a>
-      <a href="#contact" data-i18n="nav_contact">contact</a>
-    </div>
-    <button class="lang" id="lang" aria-label="Cambiar idioma / Switch language">ES</button>
-  </div>
-</nav>
-
-<header id="top">
-  <div class="wrap">
-    <div class="term">
-      <div class="term-bar"><i></i><i></i><i></i><span>zahir@maxtrosy: ~</span></div>
-      <div class="term-body">
-        <div><span class="prompt">zahir@maxtrosy</span>:<span class="path">~</span>$ whoami</div>
-        <h1>Zahir Acosta De La Asunción</h1>
-        <p class="role" data-i18n="role">Backend &amp; Data Engineering · Full-Stack Developer</p>
-        <p class="lead" data-i18n="lead">I build backend services and data-heavy applications with Python, FastAPI and PostgreSQL, and I care about the parts most people skip: migrations, idempotency, atomic transactions and tests. I study Systems &amp; Computing Engineering and Mathematics at Universidad del Norte (GPA 4.1/5.0), so graphs, optimization and probability show up in my code.</p>
-        <div class="cta">
-          <a class="btn primary" href="#projects" data-i18n="cta_projects">See projects</a>
-          <a class="btn" href="https://github.com/maxtrosy" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/zahiracosta" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn" href="mailto:zacostadelaasuncion@gmail.com">Email</a>
-        </div>
-        <div class="status"><span class="dim">$ echo $STATUS</span><br><span data-i18n="status">open to junior backend / data / full-stack roles · remote from Colombia (UTC-5)</span> <span class="cursor"></span></div>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section id="projects">
-  <div class="wrap">
-    <h2>ls ~/projects --sort=impact</h2>
-    <div class="grid">
-
-      <article class="card featured">
-        <div class="kind" data-i18n="k_solo">solo project · deployed</div>
-        <h3>AquaGuardian v2</h3>
-        <p data-i18n="aqua_p">Water-quality monitoring platform: data ingestion, processing and storage, anomaly detection and a web dashboard.</p>
-        <ul>
-          <li data-i18n="aqua_1">53 REST endpoints in FastAPI documented with OpenAPI; 10 PostgreSQL data models with SQLAlchemy and Alembic migrations.</li>
-          <li data-i18n="aqua_2">Hybrid anomaly detection over six water-quality indicators: a PyTorch autoencoder that runs locally, plus a rules engine as the production fallback.</li>
-          <li data-i18n="aqua_3">Test suite grown from 33 to 60 passing tests; Docker Compose; deployed on Render, Vercel and Neon.</li>
-        </ul>
-        <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span><span>PyTorch</span><span>React</span><span>TypeScript</span><span>Docker</span></div>
-        <div class="links"><a href="https://aquaguardian-v2.vercel.app" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/maxtrosy/aquaguardian-v2" target="_blank" rel="noopener">code ↗</a></div>
-      </article>
-
-      <article class="card featured">
-        <div class="kind" data-i18n="k_baq">solo project · data engineering + optimization</div>
-        <h3>Barranquilla Crash-Response Optimizer</h3>
-        <p data-i18n="baq_p">Where should a city place 5 response units so the most severe crashes are reachable within 4 minutes? Answered with Barranquilla's open crash data, OpenStreetMap and integer programming.</p>
-        <ul>
-          <li data-i18n="baq_1">Idempotent pipeline over 28,865 official crash records (2018–2026): Socrata API → PostgreSQL/PostGIS → dbt tests; 82.2% of addresses geocoded to OpenStreetMap intersections, with an explicit reason for every failure.</li>
-          <li data-i18n="baq_2">Maximal covering location model (mixed-integer program, SciPy/HiGHS) with empirical-Bayes risk weights: 5 units cover 78–82% of weighted demand within 4 minutes; every solve proven optimal.</li>
-          <li data-i18n="baq_3">Out-of-sample check on 2025–2026 crashes: 76–81% coverage versus 36–43% for random placement; 42 pytest tests, mypy and GitHub Actions CI.</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>PostGIS</span><span>dbt</span><span>OSMnx</span><span>SciPy / HiGHS</span><span>Streamlit</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/baq-crash-response-optimizer" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/maxtrosy/baq-crash-response-optimizer/blob/main/docs/results.md" target="_blank" rel="noopener">results ↗</a></div>
-      </article>
-
-      <article class="card featured">
-        <div class="kind" data-i18n="k_cpm">solo project · data engineering · lakehouse</div>
-        <h3>Colombian Power-Market Lakehouse</h3>
-        <p data-i18n="cpm_p">How do El Niño episodes line up with Colombia&#39;s electricity spot price? A bronze/silver/gold lakehouse over 12 years of public XM market data answers it.</p>
-        <ul>
-          <li data-i18n="cpm_1">Catalog-driven XM API ingestion in bounded windows with retries and a load audit: 846 windows from 2015 to 2026, 0 failures; idempotent Delta Lake MERGE into 618,265 silver events with 0 duplicate keys.</li>
-          <li data-i18n="cpm_2">Gold marts in dbt-duckdb (5 models, 6 data tests), Dagster orchestration and a Redpanda/Kafka replay under a JSON Schema contract; 17 pytest tests, ruff and strict mypy in CI.</li>
-          <li data-i18n="cpm_3">Monthly spot price vs NOAA&#39;s El Niño index: r = 0.51; 441 COP/kWh on average in El Niño months vs 189 in La Niña (nominal). A weekly naive baseline (3.8% MAPE) beat a calendar-feature demand model (17.2%).</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>Delta Lake</span><span>dbt</span><span>DuckDB</span><span>Dagster</span><span>Redpanda / Kafka</span><span>Pandas</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/co-power-market-lakehouse" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/maxtrosy/co-power-market-lakehouse#results-from-a-real-run" target="_blank" rel="noopener">results ↗</a></div>
-      </article>
-
-      <article class="card featured">
-        <div class="kind" data-i18n="k_sec">solo project · data engineering + graphs + statistics</div>
-        <h3>SECOP Procurement Graph</h3>
-        <p data-i18n="sec_p">Which public-procurement patterns in Atlántico deserve a closer look? Colombian SECOP II open data, a contracting graph and transparent statistics flag them as review signals, never as accusations.</p>
-        <ul>
-          <li data-i18n="sec_1">Incremental, watermark-based Socrata loads with a load audit: 188,813 contracts (2019 onward) into PostgreSQL, dbt staging/marts with SCD Type 2 snapshots and tests, orchestrated by Airflow; natural-person IDs HMAC-pseudonymized and a test that scans outputs for raw IDs.</li>
-          <li data-i18n="sec_2">Neo4j graph of 50,375 public entities and contractors with 188,813 award edges; Graph Data Science PageRank, Louvain communities and Node Similarity written back to PostgreSQL.</li>
-          <li data-i18n="sec_3">Benford first-digit test on 188,216 amounts (MAD 0.0095), HHI concentration over 516 entity-years (median 0.18), and single-bidder rates with Benjamini-Hochberg FDR control: 8 of 61 entities flagged. FastAPI endpoints and a Streamlit dashboard.</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>PostgreSQL</span><span>dbt</span><span>Neo4j GDS</span><span>Airflow</span><span>FastAPI</span><span>Streamlit</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/secop-procurement-graph" target="_blank" rel="noopener">code ↗</a><a href="https://github.com/maxtrosy/secop-procurement-graph#results-from-the-reproducible-run-2026-12-05" target="_blank" rel="noopener">results ↗</a></div>
-      </article>
-
-      <article class="card featured">
-        <div class="kind" data-i18n="k_arkad">team of ~11 · in production · OpenLab, Universidad del Norte</div>
-        <h3>ARKAD V3</h3>
-        <p data-i18n="arkad_p">Institutional platform for registering and grading the Systems Engineering Feria Gamer, built under Scrum with pull requests and code review.</p>
-        <ul>
-          <li data-i18n="arkad_1">22 merged pull requests (5 backend, 17 frontend): juror management end to end, ranking and tie-breaker logic, auto-refreshing assignments panel.</li>
-          <li data-i18n="arkad_2">5 Prisma/PostgreSQL migrations; idempotent requests and atomic transactions for game likes; Excel exports and Jest tests.</li>
-        </ul>
-        <div class="tags"><span>NestJS</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>Jest</span><span>React 19</span></div>
-        <div class="links"><a href="https://arkad.openlab.uninorte.edu.co/" target="_blank" rel="noopener">live ↗</a><a href="https://github.com/djromerom/gamerlab_back_2295_2" target="_blank" rel="noopener">backend ↗</a><a href="https://github.com/djromerom/gamerlab_front_2295_2" target="_blank" rel="noopener">frontend ↗</a></div>
-      </article>
-
-      <article class="card">
-        <div class="kind" data-i18n="k_team">academic team project</div>
-        <h3>Internship Lifecycle Platform</h3>
-        <p data-i18n="ilp_p">Full-stack modular monolith that manages internships from posting to closure: Argon2id passwords, revocable server-side sessions, role- and relationship-based access, audit trail.</p>
-        <div class="tags"><span>FastAPI</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>pytest</span><span>Playwright</span></div>
-        <div class="links"><a href="https://internship-lifecycle-platform.vercel.app" target="_blank" rel="noopener">demo ↗</a><a href="https://github.com/maxtrosy/internship-lifecycle-platform" target="_blank" rel="noopener">code ↗</a></div>
-      </article>
-
-      <article class="card">
-        <div class="kind" data-i18n="k_course">course project</div>
-        <h3>Actividad Microservicios</h3>
-        <p data-i18n="ms_p">Web platform that packages user-submitted code into Docker containers and exposes it as HTTP microservices.</p>
-        <div class="tags"><span>Python</span><span>Docker</span><span>microservices</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/Actividad_Microservicios" target="_blank" rel="noopener">code ↗</a></div>
-      </article>
-
-      <article class="card">
-        <div class="kind" data-i18n="k_course">course project</div>
-        <h3>MPI Word Counting Lab</h3>
-        <p data-i18n="mpi_p">Parallel word counting over a text corpus with MPI, comparing static distribution against size-balanced distribution.</p>
-        <div class="tags"><span>Python</span><span>mpi4py</span><span>parallel computing</span><span>Bash</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/mpi-word-counting-lab" target="_blank" rel="noopener">code ↗</a></div>
-      </article>
-
-      <article class="card">
-        <div class="kind" data-i18n="k_course">course project</div>
-        <h3>Simulated Operating System</h3>
-        <p data-i18n="os_p">OS simulator: processes, CPU scheduling algorithms, memory management and a console interface, with unit tests.</p>
-        <div class="tags"><span>Python</span><span>operating systems</span><span>CPU scheduling</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/sistema-operativo-simulado" target="_blank" rel="noopener">code ↗</a></div>
-      </article>
-
-      <article class="card">
-        <div class="kind" data-i18n="k_personal">personal project</div>
-        <h3>Grafo Algoritmos Web</h3>
-        <p data-i18n="graph_p">Loads a weighted adjacency matrix and animates BFS, DFS, Dijkstra (binary heap), Prim and Kruskal (union-find) step by step; Flask backend on Render.</p>
-        <div class="tags"><span>React</span><span>Vite</span><span>vis-network</span><span>Flask</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/grafo-algoritmos-web" target="_blank" rel="noopener">code ↗</a></div>
-      </article>
-
-      <article class="card">
-        <div class="kind" data-i18n="k_zoo">academic team project · LABIFY</div>
-        <h3>ZOOLINGUA</h3>
-        <p data-i18n="zoo_p">Literacy app for children built by a team of five in Flutter; tested with 15 children.</p>
-        <div class="tags"><span>Flutter</span><span>Dart</span></div>
-        <div class="links"><a href="https://github.com/maxtrosy/zoolingua" target="_blank" rel="noopener">code ↗</a></div>
-      </article>
-
-    </div>
-  </div>
+<section id="cases" class="wrap"><h2>Case studies</h2>
+<p>Four personal projects with public code. Every figure comes from their repositories, and each case says what its results do not show. The numbers behind the charts are in <a href="assets/figures.json">one JSON file</a>.</p>
+<article class="case crash" id="crash-response">
+<header><h3>Barranquilla <span class="nb">Crash-Response</span> Optimizer</h3>
+<p class="q">Where should five response units wait so that they reach most crashes within four minutes, with serious ones counting more?</p>
+<p class="read">On crashes the model had never seen, five optimized positions cover 76% to 81% of the weighted demand, about twice as much as random ones.</p>
+<p class="read">A simple greedy heuristic does just as well: 77% to 82%, and it wins in three of the five time blocks. What the integer program adds is proof that no other set of candidate sites does better on the data it was fitted to.</p></header>
+<figure class="dots"><p class="ftitle">Weighted demand covered within 4 minutes, crashes of 2025 and 2026</p>
+<ul class="key"><li><i class="m m-o"></i>Optimizer</li><li><i class="m m-h"></i>Greedy heuristic</li><li><i class="m m-r"></i>Random</li><li><i class="m m-g"></i>Even grid</li></ul>
+<div aria-hidden="true"><div class="row"><span class="num">00:00–06:00</span><div class="t"><i class="m m-g" style="left:31.8%"></i><i class="m m-r" style="left:43.2%"></i><i class="m m-h" style="left:78.8%"></i><i class="m m-o" style="left:78.5%"></i></div></div><div class="row"><span class="num">06:00–10:00</span><div class="t"><i class="m m-g" style="left:21.6%"></i><i class="m m-r" style="left:36.7%"></i><i class="m m-h" style="left:76.5%"></i><i class="m m-o" style="left:80.5%"></i></div></div><div class="row"><span class="num">10:00–16:00</span><div class="t"><i class="m m-g" style="left:29.5%"></i><i class="m m-r" style="left:36.3%"></i><i class="m m-h" style="left:79.5%"></i><i class="m m-o" style="left:76.3%"></i></div></div><div class="row"><span class="num">16:00–20:00</span><div class="t"><i class="m m-g" style="left:30.7%"></i><i class="m m-r" style="left:35.7%"></i><i class="m m-h" style="left:82.1%"></i><i class="m m-o" style="left:81.1%"></i></div></div><div class="row"><span class="num">20:00–24:00</span><div class="t"><i class="m m-g" style="left:32.4%"></i><i class="m m-r" style="left:38.8%"></i><i class="m m-h" style="left:77.1%"></i><i class="m m-o" style="left:80.2%"></i></div></div><div class="row axis"><span></span><div class="t num"><span class="ini" style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span class="fin" style="left:100%">100%</span></div></div></div>
+<details><summary>See the percentages in a table</summary><table><thead><tr><th scope="col">Time block</th><th scope="col">Optimizer</th><th scope="col">Greedy</th><th scope="col">Random</th><th scope="col">Grid</th></tr></thead><tbody><tr><th scope="row">00–06 h</th><td>78.5</td><td>78.8</td><td>43.2</td><td>31.8</td></tr><tr><th scope="row">06–10 h</th><td>80.5</td><td>76.5</td><td>36.7</td><td>21.6</td></tr><tr><th scope="row">10–16 h</th><td>76.3</td><td>79.5</td><td>36.3</td><td>29.5</td></tr><tr><th scope="row">16–20 h</th><td>81.1</td><td>82.1</td><td>35.7</td><td>30.7</td></tr><tr><th scope="row">20–24 h</th><td>80.2</td><td>77.1</td><td>38.8</td><td>32.4</td></tr></tbody></table></details></figure>
+<div class="arch"><h4>Architecture</h4><ol class="flow" style="--n:7"><li><b>Open crash records</b><span>28,865 rows, 2018 to 2026</span></li><li><b>PostgreSQL + PostGIS</b><span>storage and geometry</span></li><li><b>dbt</b><span>tested data models</span></li><li><b>OSMnx</b><span>geocoding and driving times</span></li><li><b>Gamma-Poisson</b><span>risk per intersection</span></li><li><b>SciPy + HiGHS</b><span>integer program (MCLP)</span></li><li><b>Streamlit</b><span>map and shift plan</span></li></ol></div>
+<div class="dec"><h4>Trade-offs</h4><dl><dt>Integer variables only for the sites</dt><dd>Coverage stays continuous, which shrinks the search. All 100 placement problems (1 to 20 units, five time blocks) reached a proven optimum, the slowest in 60 seconds.</dd><dt>Estimated risk instead of raw counts</dt><dd>Intersections with little data are pulled toward the average, so that two or three crashes do not pass for a pattern.</dd><dt>Speeds without traffic</dt><dd>OpenStreetMap has no congestion data. The results compare one placement with another; they are not a promise of arrival times.</dd></dl></div>
+<div class="lim"><h4>Limits</h4><p>17.8% of the records could not be placed on the map; each one keeps the reason. The candidate sites are street intersections, not real depots that anyone has checked.</p></div>
+<p class="links"><a href="https://github.com/maxtrosy/baq-crash-response-optimizer" rel="noopener">Code</a><a href="https://github.com/maxtrosy/baq-crash-response-optimizer/blob/main/docs/results.md" rel="noopener">Full results</a><a href="https://github.com/maxtrosy/baq-crash-response-optimizer/blob/main/docs/math.md" rel="noopener">Mathematical model</a></p>
+</article>
+<article class="case power" id="power-market">
+<header><h3>Colombian <span class="nb">Power-Market</span> Lakehouse</h3>
+<p class="q">How does Colombia’s spot electricity price move when El Niño arrives?</p>
+<p class="read">Almost twelve years of market data say prices rise with the climate index <span class='nb'>(r = 0.51)</span>, but not only because of it: the most expensive month on record, October 2024, was a neutral one. This is a description, not a causal claim.</p></header>
+<div class="phases"><table><thead><tr><th scope="col">Climate phase</th><th scope="col">Months</th><th scope="col">Mean price, COP/kWh</th></tr></thead><tbody><tr><th scope="row">El Niño</th><td>52</td><td>441</td></tr><tr><th scope="row">Neutral</th><td>59</td><td>251</td></tr><tr><th scope="row">La Niña</th><td>31</td><td>189</td></tr></tbody></table></div>
+<figure><p class="ftitle" id="tp">Monthly mean spot price, COP per kWh (nominal). Shaded: El Niño</p>
+<div class="plot" data-serie data-pico="117" data-warm="El Niño" data-neutral="neutral phase" data-cold="La Niña" aria-labelledby="tp">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="117.0" height="400" fill="#2a2d2e"/><rect x="308.6" y="0" width="70.8" height="400" fill="#2a2d2e"/><rect x="400.8" y="0" width="42.4" height="400" fill="#2a2d2e"/><rect x="705.7" y="0" width="85.0" height="400" fill="#2a2d2e"/><rect x="953.9" y="0" width="46.1" height="400" fill="#2a2d2e"/><path d="M0 400.0H1000" stroke="#3a3e3f" vector-effect="non-scaling-stroke"/><path d="M0 300.0H1000" stroke="#3a3e3f" vector-effect="non-scaling-stroke"/><path d="M0 200.0H1000" stroke="#3a3e3f" vector-effect="non-scaling-stroke"/><path d="M0 100.0H1000" stroke="#3a3e3f" vector-effect="non-scaling-stroke"/><path d="M0.0 353.1L7.1 358.4L14.2 348.6L21.3 359.7L28.4 335.2L35.5 353.4L42.6 348.4L49.6 354.1L56.7 285.3L63.8 123.4L70.9 208.2L78.0 242.4L85.1 261.4L92.2 238.5L99.3 192.5L106.4 316.9L113.5 364.9L120.6 358.0L127.7 367.7L134.8 350.5L141.8 362.4L148.9 353.8L156.0 358.3L163.1 373.1L170.2 372.1L177.3 360.8L184.4 370.0L191.5 375.9L198.6 382.1L205.7 382.9L212.8 382.4L219.9 376.9L227.0 368.9L234.0 365.6L241.1 368.3L248.2 374.7L255.3 368.9L262.4 365.0L269.5 357.0L276.6 371.1L283.7 381.2L290.8 381.5L297.9 380.0L305.0 376.2L312.1 374.6L319.1 369.5L326.2 374.0L333.3 352.2L340.4 328.6L347.5 324.1L354.6 334.3L361.7 352.6L368.8 357.0L375.9 371.7L383.0 369.4L390.1 363.2L397.2 328.8L404.3 319.7L411.3 341.8L418.4 322.9L425.5 319.2L432.6 292.4L439.7 315.1L446.8 336.9L453.9 309.8L461.0 323.4L468.1 360.8L475.2 360.2L482.3 362.3L489.4 350.4L496.5 355.0L503.5 359.2L510.6 354.7L517.7 332.5L524.8 358.5L531.9 359.4L539.0 374.9L546.1 377.4L553.2 377.1L560.3 376.6L567.4 373.0L574.5 374.1L581.6 373.9L588.7 316.0L595.7 327.5L602.8 300.2L609.9 343.2L617.0 364.1L624.1 373.6L631.2 374.0L638.3 372.6L645.4 362.3L652.5 337.2L659.6 325.5L666.7 353.9L673.8 315.5L680.9 307.0L687.9 268.3L695.0 326.6L702.1 343.2L709.2 257.6L716.3 284.4L723.4 269.6L730.5 267.6L737.6 146.2L744.7 146.2L751.8 273.9L758.9 235.9L766.0 260.3L773.0 257.8L780.1 244.3L787.2 212.8L794.3 327.1L801.4 329.8L808.5 328.7L815.6 258.1L822.7 181.6L829.8 17.7L836.9 138.4L844.0 214.8L851.1 270.1L858.2 292.8L865.2 342.9L872.3 364.9L879.4 368.3L886.5 371.9L893.6 366.3L900.7 339.6L907.8 326.6L914.9 357.3L922.0 345.2L929.1 330.4L936.2 346.9L943.3 368.9L950.4 344.9L957.4 332.8L964.5 273.7L971.6 263.4L978.7 202.6L985.8 164.1L992.9 230.4L1000.0 249.8" fill="none" stroke="#f2c230" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="y num" style="top:100.0%">0</span><span class="y num" style="top:75.0%">400</span><span class="y num" style="top:50.0%">800</span><span class="y num" style="top:25.0%">1,200</span><div class="cur" hidden></div></div>
+<div class="xaxis axis" aria-hidden="true"><span class="num ini" style="left:0.0%">2015</span><span class="num alt" style="left:17.02%">2017</span><span class="num" style="left:34.04%">2019</span><span class="num alt" style="left:51.06%">2021</span><span class="num" style="left:68.09%">2023</span><span class="num alt" style="left:85.11%">2025</span></div><p class="out num soft" id="lectura" >October 2024: 1,529 COP/kWh, neutral phase</p><script type="application/json" id="serie">[["2015-01",187.6,"warm"],["2015-02",166.2,"warm"],["2015-03",205.5,"warm"],["2015-04",161.3,"warm"],["2015-05",259.2,"warm"],["2015-06",186.4,"warm"],["2015-07",206.2,"warm"],["2015-08",183.7,"warm"],["2015-09",458.8,"warm"],["2015-10",1106.6,"warm"],["2015-11",767.0,"warm"],["2015-12",630.2,"warm"],["2016-01",554.2,"warm"],["2016-02",646.0,"warm"],["2016-03",830.0,"warm"],["2016-04",332.5,"warm"],["2016-05",140.3,"warm"],["2016-06",168.0,"neutral"],["2016-07",129.2,"neutral"],["2016-08",198.0,"neutral"],["2016-09",150.4,"neutral"],["2016-10",184.9,"neutral"],["2016-11",166.7,"neutral"],["2016-12",107.5,"neutral"],["2017-01",111.5,"neutral"],["2017-02",157.0,"neutral"],["2017-03",119.9,"neutral"],["2017-04",96.5,"neutral"],["2017-05",71.7,"neutral"],["2017-06",68.5,"neutral"],["2017-07",70.6,"neutral"],["2017-08",92.6,"neutral"],["2017-09",124.3,"neutral"],["2017-10",137.4,"neutral"],["2017-11",126.7,"cold"],["2017-12",101.3,"cold"],["2018-01",124.5,"cold"],["2018-02",140.0,"cold"],["2018-03",172.1,"cold"],["2018-04",115.7,"neutral"],["2018-05",75.1,"neutral"],["2018-06",73.9,"neutral"],["2018-07",79.9,"neutral"],["2018-08",95.0,"neutral"],["2018-09",101.4,"warm"],["2018-10",121.9,"warm"],["2018-11",104.1,"warm"],["2018-12",191.3,"warm"],["2019-01",285.4,"warm"],["2019-02",303.5,"warm"],["2019-03",262.9,"warm"],["2019-04",189.8,"warm"],["2019-05",172.1,"warm"],["2019-06",113.3,"warm"],["2019-07",122.3,"neutral"],["2019-08",147.3,"neutral"],["2019-09",284.8,"neutral"],["2019-10",321.3,"warm"],["2019-11",232.9,"warm"],["2019-12",308.5,"warm"],["2020-01",323.1,"warm"],["2020-02",430.5,"warm"],["2020-03",339.5,"warm"],["2020-04",252.2,"neutral"],["2020-05",361.0,"neutral"],["2020-06",306.6,"neutral"],["2020-07",156.9,"neutral"],["2020-08",159.0,"neutral"],["2020-09",150.9,"cold"],["2020-10",198.3,"cold"],["2020-11",180.0,"cold"],["2020-12",163.2,"cold"],["2021-01",181.3,"cold"],["2021-02",270.1,"cold"],["2021-03",165.9,"cold"],["2021-04",162.6,"cold"],["2021-05",100.5,"neutral"],["2021-06",90.4,"neutral"],["2021-07",91.7,"neutral"],["2021-08",93.6,"cold"],["2021-09",108.0,"cold"],["2021-10",103.8,"cold"],["2021-11",104.2,"cold"],["2021-12",335.9,"cold"],["2022-01",289.9,"cold"],["2022-02",399.2,"cold"],["2022-03",227.0,"cold"],["2022-04",143.8,"cold"],["2022-05",105.5,"cold"],["2022-06",104.1,"cold"],["2022-07",109.4,"cold"],["2022-08",150.9,"cold"],["2022-09",251.1,"cold"],["2022-10",298.1,"cold"],["2022-11",184.5,"cold"],["2022-12",338.1,"cold"],["2023-01",372.0,"cold"],["2023-02",526.7,"neutral"],["2023-03",293.5,"neutral"],["2023-04",227.0,"neutral"],["2023-05",569.7,"warm"],["2023-06",462.2,"warm"],["2023-07",521.6,"warm"],["2023-08",529.8,"warm"],["2023-09",1015.0,"warm"],["2023-10",1015.4,"warm"],["2023-11",504.5,"warm"],["2023-12",656.2,"warm"],["2024-01",558.7,"warm"],["2024-02",568.7,"warm"],["2024-03",622.8,"warm"],["2024-04",748.7,"warm"],["2024-05",291.5,"neutral"],["2024-06",280.7,"neutral"],["2024-07",285.1,"neutral"],["2024-08",567.4,"neutral"],["2024-09",873.7,"neutral"],["2024-10",1529.1,"neutral"],["2024-11",1046.4,"neutral"],["2024-12",741.0,"neutral"],["2025-01",519.7,"neutral"],["2025-02",428.7,"neutral"],["2025-03",228.5,"neutral"],["2025-04",140.6,"neutral"],["2025-05",126.7,"neutral"],["2025-06",112.5,"neutral"],["2025-07",134.9,"neutral"],["2025-08",241.4,"neutral"],["2025-09",293.7,"neutral"],["2025-10",170.9,"neutral"],["2025-11",219.0,"neutral"],["2025-12",278.5,"neutral"],["2026-01",212.4,"neutral"],["2026-02",124.4,"neutral"],["2026-03",220.2,"neutral"],["2026-04",269.0,"warm"],["2026-05",505.1,"warm"],["2026-06",546.3,"warm"],["2026-07",789.8,"warm"],["2026-08",943.5,"warm"],["2026-09",678.3,"warm"],["2026-10",600.7,"warm"]]</script></figure>
+<div class="dec"><h4>Trade-offs</h4><dl><dt>DuckDB instead of a cloud warehouse</dt><dd>Anyone can rebuild the analysis on a laptop. In exchange, it is a single-machine design.</dd><dt>One MERGE per time window</dt><dd>Loads can be repeated without duplicates, but it is slow: 846 MERGE operations took about 45 minutes and left the Delta table at 236 MB, against 4.2 MB for the same data in Parquet. Compaction comes next.</dd><dt>Dagster instead of Airflow</dt><dd>Fewer services to configure for a project of this size.</dd></dl></div>
+<div class="lim"><h4>Limits</h4><p>My demand forecast lost to a naive weekly baseline: 17.2% error against 3.8%. I left the result in the report.</p><p>The Kafka path replays past events and is covered by tests; the measured run did not go through it.</p></div>
+<div class="arch"><h4>Architecture</h4><ol class="flow" style="--n:5"><li><b>XM market API</b><span>846 time windows, 0 failed</span></li><li><b>Delta Lake</b><span>618,265 events, 0 duplicate keys</span></li><li><b>dbt + DuckDB</b><span>5 models, 6 data tests</span></li><li><b>Dagster</b><span>orchestration</span></li><li><b>Streamlit</b><span>dashboard</span></li></ol></div>
+<p class="links"><a href="https://github.com/maxtrosy/co-power-market-lakehouse" rel="noopener">Code</a><a href="https://github.com/maxtrosy/co-power-market-lakehouse/blob/main/docs/analysis_results.json" rel="noopener">Analysis output</a><a href="https://github.com/maxtrosy/co-power-market-lakehouse/blob/main/docs/decisions.md" rel="noopener">Decision log</a></p>
+</article>
+<article class="case secop" id="secop-graph">
+<header><h3>SECOP Procurement Graph</h3>
+<p class="q">Which patterns in public contracts deserve a second look, without accusing anyone?</p>
+<p class="read">An entity with three processes can show any percentage by chance. That is why each one goes through a binomial test, corrected for testing 61 at once. Eight differ from the 50% reference, and only two of them are above it.</p></header>
+<figure><p class="ftitle">Share of processes with a single bidder, by public entity in Atlántico. Yellow: differs from 50% after correction</p>
+<div class="plot"><svg viewBox="0 0 1000 400" preserveAspectRatio="none" stroke-linecap="round" role="img" aria-label="Scatter plot of 61 entities. Those with few processes spread from 0 to 100 percent. Eight are highlighted: two above 50 percent, with 94 of 153 and 34 of 45 processes, and six below."><path d="M0 380H1000M0 20H1000" stroke="#3a3e3f" vector-effect="non-scaling-stroke"/><path d="M0 200.0H1000" stroke="#b9b7b0" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/><path d="M396.8 110.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>6 of 8 processes with a single bidder</title></path><path d="M20.0 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 1 processes with a single bidder</title></path><path d="M543.7 260.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>6 of 18 processes with a single bidder</title></path><path d="M630.1 218.6h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>13 of 29 processes with a single bidder</title></path><path d="M311.6 92.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>4 of 5 processes with a single bidder</title></path><path d="M510.7 260.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>5 of 15 processes with a single bidder</title></path><path d="M692.9 151.7h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>26 of 41 processes with a single bidder</title></path><path d="M437.2 308.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>2 of 10 processes with a single bidder</title></path><path d="M630.1 268.3h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>9 of 29 processes with a single bidder</title></path><path d="M588.1 301.7h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>5 of 23 processes with a single bidder</title></path><path d="M20.0 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 1 processes with a single bidder</title></path><path d="M271.2 290.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 4 processes with a single bidder</title></path><path d="M683.8 213.8h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>18 of 39 processes with a single bidder</title></path><path d="M20.0 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 1 processes with a single bidder</title></path><path d="M311.6 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 5 processes with a single bidder</title></path><path d="M219.1 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 3 processes with a single bidder</title></path><path d="M20.0 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 1 processes with a single bidder</title></path><path d="M20.0 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 1 processes with a single bidder</title></path><path d="M498.2 200.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>7 of 14 processes with a single bidder</title></path><path d="M20.0 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 1 processes with a single bidder</title></path><path d="M145.6 200.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 2 processes with a single bidder</title></path><path d="M145.6 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 2 processes with a single bidder</title></path><path d="M498.2 328.6h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>2 of 14 processes with a single bidder</title></path><path d="M588.1 286.1h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>6 of 23 processes with a single bidder</title></path><path d="M271.2 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>4 of 4 processes with a single bidder</title></path><path d="M623.8 212.9h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>13 of 28 processes with a single bidder</title></path><path d="M344.6 140.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>4 of 6 processes with a single bidder</title></path><path d="M843.2 200.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>47 of 94 processes with a single bidder</title></path><path d="M271.2 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 4 processes with a single bidder</title></path><path d="M219.1 380.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>0 of 3 processes with a single bidder</title></path><path d="M20.0 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 1 processes with a single bidder</title></path><path d="M145.6 200.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 2 processes with a single bidder</title></path><path d="M145.6 200.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 2 processes with a single bidder</title></path><path d="M881.3 181.4h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>64 of 116 processes with a single bidder</title></path><path d="M396.8 155.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>5 of 8 processes with a single bidder</title></path><path d="M617.2 193.3h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>14 of 27 processes with a single bidder</title></path><path d="M372.6 328.6h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 7 processes with a single bidder</title></path><path d="M20.0 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 1 processes with a single bidder</title></path><path d="M562.8 92.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>16 of 20 processes with a single bidder</title></path><path d="M653.5 238.2h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>13 of 33 processes with a single bidder</title></path><path d="M610.3 186.2h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>14 of 26 processes with a single bidder</title></path><path d="M553.5 95.8h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>15 of 19 processes with a single bidder</title></path><path d="M20.0 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 1 processes with a single bidder</title></path><path d="M396.8 335.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 8 processes with a single bidder</title></path><path d="M271.2 200.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>2 of 4 processes with a single bidder</title></path><path d="M344.6 260.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>2 of 6 processes with a single bidder</title></path><path d="M522.4 245.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>6 of 16 processes with a single bidder</title></path><path d="M20.0 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>1 of 1 processes with a single bidder</title></path><path d="M648.0 267.5h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>10 of 32 processes with a single bidder</title></path><path d="M683.8 204.6h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>19 of 39 processes with a single bidder</title></path><path d="M773.5 228.1h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>27 of 64 processes with a single bidder</title></path><path d="M418.1 260.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>3 of 9 processes with a single bidder</title></path><path d="M145.6 20.0h0" stroke="#7d807f" stroke-width="9" vector-effect="non-scaling-stroke"><title>2 of 2 processes with a single bidder</title></path><path d="M705.7 290.0h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>11 of 44 processes with a single bidder</title></path><path d="M571.6 345.7h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>2 of 21 processes with a single bidder</title></path><path d="M653.5 303.6h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>7 of 33 processes with a single bidder</title></path><path d="M931.5 158.8h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>94 of 153 processes with a single bidder</title></path><path d="M709.7 108.0h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>34 of 45 processes with a single bidder</title></path><path d="M960.9 256.0h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>62 of 180 processes with a single bidder</title></path><path d="M510.7 380.0h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>0 of 15 processes with a single bidder</title></path><path d="M674.3 331.4h0" stroke="#f2c230" stroke-width="13" vector-effect="non-scaling-stroke"><title>5 of 37 processes with a single bidder</title></path></svg><span class="y num" style="top:95.0%">0%</span><span class="y num" style="top:50.0%">50%</span><span class="y num" style="top:5.0%">100%</span><span class="lab num" style="left:93.15%;top:39.7%;translate:-82% -170%">94/153</span><span class="lab num" style="left:70.97%;top:27.0%;translate:-50% -170%">34/45</span></div>
+<div class="xaxis axis" aria-hidden="true"><span class="num" style="left:2.0%">1</span><span class="num" style="left:43.72%">10</span><span class="num" style="left:85.44%">100</span></div><figcaption>Processes with a known number of bidders (log scale). Names are left out on purpose.</figcaption></figure>
+<div class="arch"><h4>Architecture</h4><ol class="flow" style="--n:5"><li><b>SECOP open data</b><span>188,813 contracts since 2019</span></li><li><b>HMAC-SHA256</b><span>personal IDs replaced on arrival</span></li><li><b>dbt + PostgreSQL</b><span>audited loads and statistics</span></li><li><b>Neo4j GDS</b><span>50,375 nodes; PageRank, Louvain, similarity</span></li><li><b>FastAPI + Streamlit</b><span>queries and dashboard</span></li></ol></div>
+<div class="dec"><h4>Trade-offs</h4><dl><dt>Two databases, each with one job</dt><dd>PostgreSQL keeps loads and statistics auditable; Neo4j only runs graph algorithms. The cost is a second store to load and check.</dd><dt>A question left without an answer</dt><dd>Are contracts split to stay under legal limits? The public data does not include those limits, so the report says it cannot be estimated.</dd><dt>Privacy with a test</dt><dd>An automated test scans the outputs for personal ID numbers.</dd></dl></div>
+<div class="lim"><h4>Limits</h4><p>A signal is not evidence of wrongdoing. A small market, the type of procedure or missing data can produce the same pattern. The 50% reference is for screening only.</p></div>
+<p class="links"><a href="https://github.com/maxtrosy/secop-procurement-graph" rel="noopener">Code</a><a href="https://github.com/maxtrosy/secop-procurement-graph/blob/main/docs/statistics.md" rel="noopener">Statistical methods</a><a href="https://github.com/maxtrosy/secop-procurement-graph/blob/main/docs/graph.md" rel="noopener">Graph model</a></p>
+</article>
+<article class="case aqua" id="aquaguardian">
+<header><h3>AquaGuardian v2</h3>
+<p class="q">How can a fish farm log the water quality of its ponds and be alerted when a reading is abnormal?</p>
+<p class="read">A full product rather than an analysis: web app, API with roles, database and alerts, all deployed. It has 198 automated tests, which run in GitHub Actions on every change to the main branch.</p>
+<p class="links"><a href="https://aquaguardian-v2.vercel.app" rel="noopener">Open the app</a><a href="https://aquaguardian-api-cz91.onrender.com/docs" rel="noopener">API documentation</a><a href="https://github.com/maxtrosy/aquaguardian-v2" rel="noopener">Code</a></p>
+<p class="soft read">The API runs on a free plan: the first request can take about a minute.</p></header>
+<div class="api"><table><thead><tr><th scope="col">Area of the public API</th><th scope="col">Operations</th></tr></thead><tbody><tr><th scope="row">Admin</th><td>12</td></tr><tr><th scope="row">Ponds</th><td>10</td></tr><tr><th scope="row">Sign-in</th><td>6</td></tr><tr><th scope="row">Settings</th><td>6</td></tr><tr><th scope="row">General</th><td>5</td></tr><tr><th scope="row">Devices</th><td>4</td></tr><tr><th scope="row">Alerts</th><td>3</td></tr><tr><th scope="row">Anomaly detection</th><td>3</td></tr><tr><th scope="row">Measurements</th><td>2</td></tr><tr><th scope="row"><b>Total</b></th><td><b>51</b></td></tr></tbody></table></div>
+<div class="arch"><h4>Architecture</h4><ol class="flow" style="--n:4"><li><b>React + TypeScript</b><span>web app on Vercel</span></li><li><b>FastAPI</b><span>API on Render, JWT and roles</span></li><li><b>Anomaly engine</b><span>rules in production, PyTorch locally</span></li><li><b>PostgreSQL</b><span>on Neon, 5 Alembic migrations</span></li></ol></div>
+<div class="dec"><h4>Trade-offs</h4><dl><dt>Rules in production, neural network locally</dt><dd>The trained weights are not deployed, so the public API answers with rules. The response states which engine was used.</dd><dt>The API refuses to start with an unsafe key</dt><dd>If the production secret is still the example value, it stops at start-up instead of running exposed.</dd><dt>It also runs without a database</dt><dd>An in-memory mode keeps tests and local demos fast, at the cost of maintaining two storage paths.</dd></dl></div>
+<div class="lim"><h4>Limits</h4><p>The neural network was trained on synthetic data with estimated ranges. It has not been validated with readings from real ponds.</p></div>
+</article>
 </section>
 
-<section id="experience">
-  <div class="wrap">
-    <h2>cat ~/experience.log</h2>
-    <div class="timeline">
-      <div class="job">
-        <div class="when">Jun 2026 – Oct 2026</div>
-        <div>
-          <h3 data-i18n="out_t">Code Expert, LATAM (AI Code Evaluation and QA)</h3>
-          <div class="org">Outlier · Remote</div>
-          <ul>
-            <li data-i18n="out_1">Evaluated AI-generated code and model reasoning against structured rubrics: correctness, edge cases, instruction compliance.</li>
-            <li data-i18n="out_2">Designed prompts and test scenarios to stress-test models and surface failures.</li>
-            <li data-i18n="out_3">Technical QA mainly in Python; reviewed Java, C++, SQL and Docker solutions.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when" data-i18n="arkad_when">First semester 2026</div>
-        <div>
-          <h3 data-i18n="arkad_t">Full-Stack Developer (Volunteer)</h3>
-          <div class="org">ARKAD V3 · OpenLab, Universidad del Norte</div>
-          <ul>
-            <li data-i18n="arkad_e1">Backend and frontend work on a production platform with a ~11-developer Scrum team: migrations, transactions, ranking logic, juror management, Jest tests.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="experience" class="wrap"><h2>Experience</h2>
+<div class="jobs">
+<div><h3>Code Expert, LATAM</h3><p class="meta">Outlier, remote. Paid contract, 2026</p>
+<ul><li>Evaluated AI-generated code and reasoning against rubrics: correctness, edge cases and instructions followed.</li><li>Designed prompts and test scenarios to find where models fail.</li><li>Technical QA mostly in Python; also reviewed Java, C++, SQL and Docker.</li></ul></div>
+<div><h3>Full-stack developer, ARKAD V3</h3><p class="meta">OpenLab, Universidad del Norte. Volunteer, first half of 2026</p>
+<ul><li>22 merged pull requests in a Scrum team of about 11, on the platform that registers and grades the university’s game fair.</li><li>Juror management end to end, ranking and tie-breaking rules, and Excel exports.</li><li>5 Prisma/PostgreSQL migrations, idempotent requests, atomic transactions and Jest tests.</li></ul>
+<p class="links"><a href="https://arkad.openlab.uninorte.edu.co/" rel="noopener">Live site</a><a href="https://github.com/djromerom/gamerlab_back_2295_2" rel="noopener">Back end</a><a href="https://github.com/djromerom/gamerlab_front_2295_2" rel="noopener">Front end</a></p></div>
+</div></section>
 
-<section id="stack">
-  <div class="wrap">
-    <h2>tree ~/stack -L 1</h2>
-    <div class="stack">
-      <div><b>languages/</b><span>Python · SQL · TypeScript · JavaScript · Java <span data-i18n="academic">(academic)</span> · Dart</span></div>
-      <div><b>backend/</b><span>FastAPI · REST API design · OpenAPI · SQLAlchemy · Alembic · Prisma · NestJS · JWT/RBAC</span></div>
-      <div><b>data/</b><span>PostgreSQL · relational modeling · dbt · DuckDB · Delta Lake · Airflow · Dagster · Pandas · NumPy · PyTorch · Scikit-learn</span></div>
-      <div><b>platforms/</b><span>Apache Kafka · Neo4j / Cypher · Azure Container Apps · Azure Database for PostgreSQL · Oracle Cloud (OCI Architect Associate) · AWS <span data-i18n="certlevel">(certification level)</span></span></div>
-      <div><b>testing_devops/</b><span>pytest · Jest · Playwright · Git · GitHub Actions · Docker Compose · Render · Vercel</span></div>
-      <div><b>frontend/</b><span>React · Vite · TailwindCSS · vis-network</span></div>
-      <div><b>ai/</b><span data-i18n="ai_stack">AI code and model evaluation · adversarial prompts · agentic coding with Claude Code and the Claude API</span></div>
-      <div><b>linux/</b><span data-i18n="linux_stack">daily terminal use · Kali Linux, Metasploit, Wireshark (familiarity)</span></div>
-    </div>
-  </div>
-</section>
+<section id="projects" class="wrap"><h2>Other projects</h2><ul class="rows"><li><b>Internship Lifecycle Platform<span class="kind">Academic team project</span></b><p>Manages internships from posting to closure, with revocable sessions, access by role and relationship, and an audit trail. FastAPI, React, PostgreSQL.</p><p class="links"><a href="https://internship-lifecycle-platform.vercel.app" rel="noopener">Demo</a><a href="https://github.com/maxtrosy/internship-lifecycle-platform" rel="noopener">Code</a></p></li><li><b>Grafo Algoritmos Web<span class="kind">Personal project</span></b><p>Animates BFS, DFS, Dijkstra, Prim and Kruskal step by step on a graph you load. React and Flask.</p><p class="links"><a href="https://github.com/maxtrosy/grafo-algoritmos-web" rel="noopener">Code</a></p></li><li><b>ZOOLINGUA<span class="kind">Academic team of five</span></b><p>Reading app for children in Flutter, tested with 15 children.</p><p class="links"><a href="https://github.com/maxtrosy/zoolingua" rel="noopener">Code</a></p></li><li><b>Actividad Microservicios<span class="kind">Course project</span></b><p>Packages submitted code into Docker containers and serves it as HTTP microservices.</p><p class="links"><a href="https://github.com/maxtrosy/Actividad_Microservicios" rel="noopener">Code</a></p></li><li><b>MPI Word Counting<span class="kind">Course project</span></b><p>Parallel word count that compares static with size-balanced distribution. mpi4py.</p><p class="links"><a href="https://github.com/maxtrosy/mpi-word-counting-lab" rel="noopener">Code</a></p></li><li><b>Simulated Operating System<span class="kind">Course project</span></b><p>Processes, CPU scheduling and memory management in Python, with unit tests.</p><p class="links"><a href="https://github.com/maxtrosy/sistema-operativo-simulado" rel="noopener">Code</a></p></li></ul></section>
 
-<section id="certs">
-  <div class="wrap">
-    <h2>cat /etc/certifications</h2>
-    <div class="certs">
-      <div><span class="ok">[ ok ]</span> <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=762EDF06BCF0C3BF43F12414A43D401931B919DDAC6BAC0819AE3EF1323235A3" target="_blank" rel="noopener">Oracle Cloud Infrastructure Certified Architect Associate</a> <span class="dim">· Oracle · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=BA4ED33A33A2969E80156AD618C7F1ECC9133B7EEC73E53D594F8BF70AA56C8C" target="_blank" rel="noopener">Oracle Cloud Infrastructure Certified Foundations Associate</a> <span class="dim">· Oracle · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=2FE17C47232D0766C0A1C3288AEA614A33613FEA22CE14F575C069BD2EEBC50C" target="_blank" rel="noopener">Oracle Multicloud Certified Foundations Associate</a> <span class="dim">· Oracle · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://learn.microsoft.com/api/credentials/share/en-us/ZahirAcostadelaAsuncion-6958/138F882D67895EB7?sharingId=18F3B7C0BF52B0CC" target="_blank" rel="noopener">Applied Skills: Deploy cloud-native apps using Azure Container Apps</a> <span class="dim">· Microsoft · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://learn.microsoft.com/api/credentials/share/en-us/ZahirAcostadelaAsuncion-6958/D72A1A153A2666AC?sharingId=18F3B7C0BF52B0CC" target="_blank" rel="noopener">Applied Skills: Build AI-powered solutions by using Azure Database for PostgreSQL</a> <span class="dim">· Microsoft · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://credentials.getdbt.com/4ed63d6f-25ae-43ad-9661-acc480b729e1" target="_blank" rel="noopener">dbt Fundamentals</a> <span class="dim">· dbt Labs · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://certificates.confluent.io/7293f585-16a7-4b56-a7e0-1bc956449f77" target="_blank" rel="noopener">Apache Kafka Fundamentals Accreditation</a> <span class="dim">· Confluent · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://credentials.databricks.com/5ff01401-1bb7-4873-a7f6-c61040411d63" target="_blank" rel="noopener">Generative AI Fundamentals Accreditation</a> <span class="dim">· Databricks · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://graphacademy.neo4j.com/c/3ac95cec-7105-4b88-be39-d0b405de80db/" target="_blank" rel="noopener">Neo4j Certified Professional</a> <span class="dim">· Neo4j GraphAcademy · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://graphacademy.neo4j.com/c/d4722561-b612-4bc2-9a67-33b83f204b1b/" target="_blank" rel="noopener">Neo4j Graph Data Science Certification</a> <span class="dim">· Neo4j GraphAcademy · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://www.hackerrank.com/certificates/7c0901412b3b" target="_blank" rel="noopener">Software Engineer Certificate</a> <span class="dim">· HackerRank · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://www.hackerrank.com/certificates/a2c3a84c25d9" target="_blank" rel="noopener">SQL (Advanced) Certificate</a> <span class="dim">· HackerRank · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> Cloud Fundamentals <span class="dim">· Atlassian · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> Claude Code in Action · Building with the Claude API <span class="dim">· Anthropic Academy · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> AWS Cloud Essentials · Planning a Generative AI Project <span class="dim">· AWS Skill Builder · 2026</span></div>
-      <div><span class="ok">[ ok ]</span> <a href="https://cert.efset.org/es/A4QECJ" target="_blank" rel="noopener">EF SET English Certificate: C2 Proficient (86/100)</a> <span class="dim">· EF · 2026</span></div>
-      <div><span class="wip">[ .. ]</span> DP-700 Fabric Data Engineer Associate <span class="dim">...... Microsoft · in progress</span></div>
-    </div>
-  </div>
-</section>
+<section id="tools" class="wrap"><h2>Tools</h2><dl class="tools">
+<dt>In the four case studies</dt><dd>Python, SQL, FastAPI, SQLAlchemy, Alembic, PostgreSQL, PostGIS, Neo4j, dbt, DuckDB, Delta Lake, Airflow, Dagster, pandas, SciPy, PyTorch, React, TypeScript, pytest, Docker Compose, GitHub Actions</dd>
+<dt>In team and course projects</dt><dd>Prisma, NestJS, Jest, Playwright, JavaScript, Flask, Java, Flutter, Dart</dd>
+<dt>Every day</dt><dd>Linux, Git, and agentic coding with Claude Code</dd>
+<dt>Familiar, not professional</dt><dd>Kubernetes and Power BI (coursework); Kali Linux, Metasploit and Wireshark</dd></dl></section>
 
-<section id="education">
-  <div class="wrap">
-    <h2>cat ~/education</h2>
-    <div class="edu">
-      <div class="card">
-        <div class="kind">2023 – 2027 · Universidad del Norte</div>
-        <h3 data-i18n="edu1_t">B.Sc. Systems and Computing Engineering</h3>
-        <p data-i18n="edu1_p">In progress, expected Nov 2027. GPA 4.1/5.0. Software Engineering, Data Structures, Algorithms.</p>
-      </div>
-      <div class="card">
-        <div class="kind">2024 – 2028 · Universidad del Norte</div>
-        <h3 data-i18n="edu2_t">B.Sc. Mathematics (double degree)</h3>
-        <p data-i18n="edu2_p">In progress, expected Dec 2028. GPA 4.1/5.0. Linear Algebra, Probability and Statistics, Optimization.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="education" class="wrap"><h2>Education and certifications</h2>
+<div class="edu"><div><h3>B.Sc. Systems and Computing Engineering</h3><p class="meta">Universidad del Norte. In progress, expected November 2027. GPA 4.1/5.0</p></div><div><h3>B.Sc. Mathematics</h3><p class="meta">Universidad del Norte. In progress, expected December 2028. GPA 4.1/5.0</p></div></div>
+<div class="certs"><div class="first"><p><a href="https://learn.microsoft.com/api/credentials/share/en-us/ZahirAcostadelaAsuncion-6958/3595E7BB9036ED20?sharingId=18F3B7C0BF52B0CC" rel="noopener">Microsoft Certified: Fabric Data Engineer Associate</a></p><p class="soft" style="font-size:1rem;font-weight:400">Exam DP-700, December 2026. Valid until December 2027.</p></div><div><h4>Data</h4><ul><li><a href="https://credentials.getdbt.com/4ed63d6f-25ae-43ad-9661-acc480b729e1" rel="noopener">dbt Fundamentals, dbt Labs</a></li><li><a href="https://graphacademy.neo4j.com/c/3ac95cec-7105-4b88-be39-d0b405de80db/" rel="noopener">Neo4j Certified Professional</a></li><li><a href="https://graphacademy.neo4j.com/c/d4722561-b612-4bc2-9a67-33b83f204b1b/" rel="noopener">Neo4j Graph Data Science</a></li><li><a href="https://certificates.confluent.io/7293f585-16a7-4b56-a7e0-1bc956449f77" rel="noopener">Apache Kafka Fundamentals, Confluent</a></li><li><a href="https://learn.microsoft.com/api/credentials/share/en-us/ZahirAcostadelaAsuncion-6958/D72A1A153A2666AC?sharingId=18F3B7C0BF52B0CC" rel="noopener">Microsoft Applied Skills: AI solutions with Azure Database for PostgreSQL</a></li></ul></div><div><h4>Cloud</h4><ul><li><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=762EDF06BCF0C3BF43F12414A43D401931B919DDAC6BAC0819AE3EF1323235A3" rel="noopener">Oracle Cloud Infrastructure Architect Associate</a></li><li><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=BA4ED33A33A2969E80156AD618C7F1ECC9133B7EEC73E53D594F8BF70AA56C8C" rel="noopener">Oracle Cloud Infrastructure Foundations Associate</a></li><li><a href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=2FE17C47232D0766C0A1C3288AEA614A33613FEA22CE14F575C069BD2EEBC50C" rel="noopener">Oracle Multicloud Foundations Associate</a></li><li><a href="https://learn.microsoft.com/api/credentials/share/en-us/ZahirAcostadelaAsuncion-6958/138F882D67895EB7?sharingId=18F3B7C0BF52B0CC" rel="noopener">Microsoft Applied Skills: Azure Container Apps</a></li><li>Cloud Fundamentals, Atlassian</li><li>AWS Cloud Essentials, AWS Skill Builder</li></ul></div><div><h4>Programming</h4><ul><li><a href="https://www.hackerrank.com/certificates/7c0901412b3b" rel="noopener">Software Engineer, HackerRank</a></li><li><a href="https://www.hackerrank.com/certificates/a2c3a84c25d9" rel="noopener">SQL (Advanced), HackerRank</a></li></ul></div><div><h4>AI and languages</h4><ul><li><a href="https://cert.efset.org/es/A4QECJ" rel="noopener">English C2, EF SET (86/100)</a></li><li><a href="https://credentials.databricks.com/5ff01401-1bb7-4873-a7f6-c61040411d63" rel="noopener">Generative AI Fundamentals, Databricks</a></li><li>Claude Code in Action; Building with the Claude API, Anthropic</li><li>Planning a Generative AI Project, AWS Skill Builder</li></ul></div></div></section>
 
-<footer id="contact">
-  <div class="wrap">
-    <div class="row">
-      <a href="mailto:zacostadelaasuncion@gmail.com">zacostadelaasuncion@gmail.com</a>
-      <a href="https://github.com/maxtrosy" target="_blank" rel="noopener">github.com/maxtrosy</a>
-      <a href="https://www.linkedin.com/in/zahiracosta" target="_blank" rel="noopener">linkedin.com/in/zahiracosta</a>
-    </div>
-    <div><span data-i18n="foot">Barranquilla, Colombia · UTC-5 · Spanish (native), English (C2), German (beginner)</span></div>
-    <div class="dim" style="margin-top:8px">$ exit 0</div>
-  </div>
-</footer>
+<section id="services" class="wrap"><div class="aside"><h2>Separate from the above: Caribe Digital Soluciones</h2>
+<p class="read" style="margin-top:.8rem">This is my own small business, so I have a commercial interest in it: websites, catalogues and WhatsApp bots for local shops in Barranquilla. The <a href="https://github.com/maxtrosy/caribe-digital-bot" rel="noopener">code of its menu bot</a> is public. It is not part of my engineering experience, and this site has no referral links.</p></div></section>
 
-<script>
-const ES = {
-  nav_projects: "proyectos", nav_exp: "experiencia", nav_certs: "certificados", nav_contact: "contacto",
-  role: "Ingeniería Backend y de Datos · Desarrollador Full-Stack",
-  lead: "Construyo servicios backend y aplicaciones con muchos datos usando Python, FastAPI y PostgreSQL, y cuido lo que muchos se saltan: migraciones, idempotencia, transacciones atómicas y pruebas. Estudio Ingeniería de Sistemas y Computación y Matemáticas en la Universidad del Norte (promedio 4.1/5.0), así que los grafos, la optimización y la probabilidad aparecen en mi código.",
-  cta_projects: "Ver proyectos",
-  status: "abierto a roles junior de backend / datos / full-stack · remoto desde Colombia (UTC-5)",
-  k_solo: "proyecto individual · desplegado",
-  k_baq: "proyecto individual · ingeniería de datos + optimización",
-  baq_p: "¿Dónde ubicar 5 unidades de respuesta para que los siniestros más graves queden a menos de 4 minutos? Resuelto con los datos abiertos de accidentalidad de Barranquilla, OpenStreetMap y programación entera.",
-  baq_1: "Pipeline idempotente sobre 28.865 registros oficiales de siniestros (2018–2026): API Socrata → PostgreSQL/PostGIS → pruebas dbt; 82,2% de las direcciones geocodificadas a intersecciones de OpenStreetMap, con motivo explícito para cada fallo.",
-  baq_2: "Modelo de máxima cobertura (programación entera mixta, SciPy/HiGHS) con riesgo bayesiano empírico: 5 unidades cubren el 78–82% de la demanda ponderada en 4 minutos; todas las soluciones son óptimas probadas.",
-  baq_3: "Validación fuera de muestra con siniestros de 2025–2026: 76–81% de cobertura frente a 36–43% con ubicación aleatoria; 42 pruebas pytest, mypy y CI con GitHub Actions.",
-  k_cpm: "proyecto individual · ingeniería de datos · lakehouse",
-  cpm_p: "¿Cómo se relacionan los episodios de El Niño con el precio de bolsa de la energía en Colombia? Un lakehouse bronze/silver/gold sobre 12 años de datos públicos de XM lo responde.",
-  cpm_1: "Ingesta de la API de XM guiada por su catálogo, en ventanas acotadas con reintentos y auditoría: 846 ventanas de 2015 a 2026, 0 fallos; MERGE idempotente en Delta Lake con 618.265 eventos silver sin claves duplicadas.",
-  cpm_2: "Marts gold en dbt-duckdb (5 modelos, 6 pruebas de datos), orquestación con Dagster y reproducción en Redpanda/Kafka con contrato JSON Schema; 17 pruebas pytest, ruff y mypy estricto en CI.",
-  cpm_3: "Precio de bolsa mensual vs índice de El Niño de NOAA: r = 0,51; 441 COP/kWh en promedio en meses de El Niño frente a 189 en La Niña (nominal). Una línea base semanal (MAPE 3,8%) superó a un modelo de demanda con variables de calendario (17,2%).",
-  k_sec: "proyecto individual · ingeniería de datos + grafos + estadística",
-  sec_p: "¿Qué patrones de la contratación pública del Atlántico merecen una revisión más cercana? Datos abiertos de SECOP II, un grafo de contratación y estadística transparente los señalan como alertas para revisar, nunca como acusaciones.",
-  sec_1: "Cargas incrementales desde Socrata con marca de agua y auditoría: 188.813 contratos (desde 2019) en PostgreSQL, staging/marts en dbt con snapshots SCD tipo 2 y pruebas, orquestado con Airflow; cédulas de personas naturales seudonimizadas con HMAC y una prueba que revisa que ningún ID quede expuesto.",
-  sec_2: "Grafo en Neo4j con 50.375 entidades públicas y contratistas y 188.813 relaciones de adjudicación; PageRank, comunidades Louvain y Node Similarity de Graph Data Science escritos de vuelta en PostgreSQL.",
-  sec_3: "Prueba de Benford del primer dígito sobre 188.216 montos (MAD 0,0095), concentración HHI en 516 entidad-años (mediana 0,18) y tasa de oferente único con control FDR de Benjamini-Hochberg: 8 de 61 entidades señaladas. Endpoints en FastAPI y dashboard en Streamlit.",
-  aqua_p: "Plataforma de monitoreo de calidad del agua: ingesta, procesamiento y persistencia de datos, detección de anomalías y dashboard web.",
-  aqua_1: "53 endpoints REST en FastAPI documentados con OpenAPI; 10 modelos de datos en PostgreSQL con SQLAlchemy y migraciones Alembic.",
-  aqua_2: "Detección híbrida de anomalías sobre seis indicadores de calidad del agua: autoencoder PyTorch ejecutado localmente y motor de reglas de respaldo en producción.",
-  aqua_3: "Pruebas ampliadas de 33 a 60 exitosas; Docker Compose; despliegue en Render, Vercel y Neon.",
-  k_arkad: "equipo de ~11 · en producción · OpenLab, Universidad del Norte",
-  arkad_p: "Plataforma institucional para el registro y la calificación de la Feria Gamer de Ingeniería de Sistemas, desarrollada con Scrum, pull requests y revisión de código.",
-  arkad_1: "22 pull requests integrados (5 de backend, 17 de frontend): gestión de jurados de extremo a extremo, lógica de rankings y desempates, panel de asignaciones con actualización automática.",
-  arkad_2: "5 migraciones Prisma/PostgreSQL; solicitudes idempotentes y transacciones atómicas para los likes; exportaciones a Excel y pruebas con Jest.",
-  k_team: "proyecto académico en equipo",
-  ilp_p: "Monolito modular full-stack que gestiona prácticas desde la publicación hasta el cierre: contraseñas Argon2id, sesiones revocables del lado del servidor, autorización por roles y relaciones, auditoría.",
-  k_course: "proyecto de curso",
-  ms_p: "Plataforma web que empaqueta código del usuario en contenedores Docker y lo expone como microservicios HTTP.",
-  mpi_p: "Conteo paralelo de palabras sobre un corpus con MPI, comparando distribución estática contra distribución balanceada por tamaño.",
-  os_p: "Simulador de sistema operativo: procesos, algoritmos de planificación de CPU, gestión de memoria e interfaz por consola, con pruebas unitarias.",
-  k_personal: "proyecto personal",
-  graph_p: "Carga una matriz de adyacencia ponderada y anima paso a paso BFS, DFS, Dijkstra (montículo binario), Prim y Kruskal (union-find); backend Flask en Render.",
-  k_zoo: "proyecto académico en equipo · LABIFY",
-  zoo_p: "App de lectoescritura para niños hecha por un equipo de cinco en Flutter; probada con 15 niños.",
-  out_t: "Code Expert, LATAM (Evaluación de código de IA y QA)",
-  out_1: "Evalué código generado por IA y razonamiento de modelos con rúbricas: corrección, casos límite y cumplimiento de instrucciones.",
-  out_2: "Diseñé prompts y escenarios de prueba para estresar modelos y detectar fallas.",
-  out_3: "QA técnico principalmente en Python; revisé soluciones en Java, C++, SQL y Docker.",
-  arkad_when: "Primer semestre 2026",
-  arkad_t: "Desarrollador Full-Stack (Voluntario)",
-  arkad_e1: "Trabajo de backend y frontend en una plataforma en producción con un equipo Scrum de ~11 desarrolladores: migraciones, transacciones, lógica de rankings, gestión de jurados, pruebas con Jest.",
-  academic: "(académico)", certlevel: "(nivel certificación)",
-  ai_stack: "evaluación de código y modelos de IA · prompts adversariales · programación agéntica con Claude Code y la API de Claude",
-  linux_stack: "uso diario de terminal · Kali Linux, Metasploit, Wireshark (familiaridad)",
-  edu1_t: "Ingeniería de Sistemas y Computación",
-  edu1_p: "En curso, graduación esperada: nov. 2027. Promedio 4.1/5.0. Ing. de Software, Estructuras de Datos, Algoritmos.",
-  edu2_t: "Matemáticas (doble programa)",
-  edu2_p: "En curso, graduación esperada: dic. 2028. Promedio 4.1/5.0. Álgebra Lineal, Probabilidad y Estadística, Optimización.",
-  foot: "Barranquilla, Colombia · UTC-5 · Español (nativo), inglés (C2), alemán (principiante)"
-};
-const EN = {};
-document.querySelectorAll('[data-i18n]').forEach(el => EN[el.dataset.i18n] = el.innerHTML);
-function setLang(lang) {
-  const dict = lang === 'es' ? ES : EN;
-  document.querySelectorAll('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.innerHTML = v; });
-  document.documentElement.lang = lang;
-  document.getElementById('lang').textContent = lang === 'es' ? 'EN' : 'ES';
-  try { localStorage.setItem('lang', lang); } catch (e) {}
-}
-document.getElementById('lang').addEventListener('click', () => setLang(document.documentElement.lang === 'es' ? 'en' : 'es'));
-let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
-if (saved === 'es' || (!saved && navigator.language && navigator.language.startsWith('es'))) setLang('es');
-</script>
+<section id="contact" class="wrap contact"><h2>Contact</h2>
+<p>If you have a junior role or a technical problem to discuss, write to me. A short brief with the data, the goal and the constraints is enough to start.</p>
+<div class="cta"><a class="btn main" href="mailto:zacostadelaasuncion@gmail.com?subject=Technical%20brief">Send a technical brief</a><a class="btn" href="https://www.linkedin.com/in/zahiracosta" rel="me noopener">LinkedIn</a></div>
+<address><a href="mailto:zacostadelaasuncion@gmail.com">zacostadelaasuncion@gmail.com</a><span class="soft">Spanish (native), English (C2), German (beginner)</span></address></section>
+</main>
+<footer><div class="wrap"><span>Updated December 2026</span><a href="https://github.com/maxtrosy/maxtrosy.github.io" rel="noopener">Source of this site</a></div></footer>
+<script src="assets/chart.js" defer></script>
 </body>
 </html>
