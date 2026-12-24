@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nido: live earthquake detection | Zahir Acosta De La Asunción</title>
+<meta name="description" content="Nido listens to 32 seismic stations live and locates earthquakes around Colombia. Architecture, trade-offs and a test against the USGS catalogue.">
+<meta name="author" content="Zahir Acosta De La Asunción">
+<meta name="theme-color" content="#17191a">
+<link rel="canonical" href="https://maxtrosy.github.io/cases/nido/">
+<link rel="alternate" hreflang="en" href="https://maxtrosy.github.io/cases/nido/">
+<link rel="alternate" hreflang="es" href="https://maxtrosy.github.io/es/casos/nido/">
+<link rel="alternate" hreflang="x-default" href="https://maxtrosy.github.io/cases/nido/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zahir Acosta De La Asunción">
+<meta property="og:title" content="Nido: live earthquake detection | Zahir Acosta De La Asunción">
+<meta property="og:description" content="Nido listens to 32 seismic stations live and locates earthquakes around Colombia. Architecture, trade-offs and a test against the USGS catalogue.">
+<meta property="og:url" content="https://maxtrosy.github.io/cases/nido/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_CO">
+<meta property="og:image" content="https://maxtrosy.github.io/assets/og-nido-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nido: live earthquake detection, a project by Zahir Acosta De La Asunción">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://maxtrosy.github.io/cases/nido/#article","headline":"Nido: live earthquake detection","description":"Nido listens to 32 seismic stations live and locates earthquakes around Colombia. Architecture, trade-offs and a test against the USGS catalogue.","url":"https://maxtrosy.github.io/cases/nido/","inLanguage":"en","dateModified":"2026-12-24","image":"https://maxtrosy.github.io/assets/og-nido-en.png","author":{"@id":"https://maxtrosy.github.io/#zahir"},"isPartOf":{"@id":"https://maxtrosy.github.io/#site"},"about":{"@type":"SoftwareSourceCode","name":"Nido: live earthquake detection","codeRepository":"https://github.com/maxtrosy/nido-realtime-seismic","programmingLanguage":"Python","author":{"@id":"https://maxtrosy.github.io/#zahir"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Zahir Acosta De La Asunción","item":"https://maxtrosy.github.io/"},{"@type":"ListItem","position":2,"name":"Nido: live earthquake detection","item":"https://maxtrosy.github.io/cases/nido/"}]},{"@type":"WebSite","@id":"https://maxtrosy.github.io/#site","name":"Zahir Acosta De La Asunción","alternateName":"Zahir Acosta","url":"https://maxtrosy.github.io/","inLanguage":["en","es"]},{"@type":"Person","@id":"https://maxtrosy.github.io/#zahir","name":"Zahir Acosta De La Asunción","alternateName":["Zahir Acosta","Zahir Acosta De La Asuncion"],"givenName":"Zahir","familyName":"Acosta De La Asunción","url":"https://maxtrosy.github.io/","description":"Zahir Acosta De La Asunción, junior back-end and data developer in Barranquilla, Colombia. Python, FastAPI, PostgreSQL and dbt, in five case studies.","sameAs":["https://github.com/maxtrosy","https://www.linkedin.com/in/zahiracosta"],"affiliation":{"@type":"CollegeOrUniversity","name":"Universidad del Norte"},"address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressCountry":"CO"},"knowsAbout":["Python","FastAPI","PostgreSQL","PostGIS","dbt","Data engineering","Stream processing","Graph algorithms","Applied statistics"],"knowsLanguage":["es","en","de"],"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Microsoft Certified: Fabric Data Engineer Associate","url":"https://learn.microsoft.com/api/credentials/share/en-us/ZahirAcostadelaAsuncion-6958/3595E7BB9036ED20?sharingId=18F3B7C0BF52B0CC"}}]}</script>
+</head>
+<body class="caso">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top wrap" aria-label="Main"><a class="yo" href="../../">Zahir Acosta De La Asunción</a><a href="../../#cases">Projects</a><a href="../../#experience">Experience</a><a class="ancho" href="../../#education">Education</a><a href="#contact">Contact</a><a class="lang" href="../../es/casos/nido/" hreflang="es" lang="es">Español</a></nav>
+<main id="main">
+<div class="wrap">
+<article class="case nido">
+<header><h1>Nido: live earthquake detection</h1>
+<p class="q">Can one small server find Colombia’s earthquakes by itself, from the raw signal of public seismometers?</p>
+<p class="read">It listens to 32 stations live, finds the moment the wave reaches each one and works out where and when the ground broke. I tested it on 50 past earthquakes chosen at random, none of them used for tuning.</p>
+<p class="links"><a href="https://maxtrosy.github.io/nido-realtime-seismic/?lang=en" rel="noopener">Open the live map</a><a href="https://github.com/maxtrosy/nido-realtime-seismic" rel="noopener">Code</a><a href="https://github.com/maxtrosy/nido-realtime-seismic/blob/main/README.md#results" rel="noopener">Full results</a></p></header>
+<figure class="vivo" data-vivo="https://nidolive89db2b1f25db99.blob.core.windows.net/live/live.json" data-txt="{&quot;on&quot;: &quot;Right now, {n} of {m} stations are sending data. Updated {s} ago.&quot;, &quot;off&quot;: &quot;The server has not answered since {d}. The map shows the last state it saved.&quot;, &quot;alt&quot;: &quot;Stations sending data and earthquakes detected in the last days&quot;}">
+<p class="ftitle">The stations Nido listens to</p>
+<p class="estado soft">32 seismic stations from public networks in Colombia and its neighbours.</p>
+<div class="lienzo" style="--w:2220;--h:1976"><img src="../../assets/quake-base.svg" width="2220" height="1976" loading="lazy" alt="Map of Colombia and its neighbours with 29 seismic stations as small triangles"></div>
+<ul class="key" hidden><li><i class="m m-t on"></i>Sending data</li><li><i class="m m-t"></i>Silent</li><li><i class="m m-o"></i>Confirmed earthquake</li><li><i class="m m-p"></i>Unconfirmed detection</li></ul>
+<figcaption>Three more stations, in Jamaica and Hispaniola, are outside the map.</figcaption></figure>
+<div class="res"><table><thead><tr><th scope="col">Test against the USGS catalogue</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Earthquakes detected</th><td>40 of 50</td></tr><tr><th scope="row">Median distance to the USGS position</th><td>20 km</td></tr><tr><th scope="row">Median time to the first alert, without network delay</th><td>86 s</td></tr><tr><th scope="row">Confirmed alerts with no known earthquake behind, in 22 hours of data</th><td>0</td></tr></tbody></table></div>
+<figure class="prueba"><p class="ftitle">The 50 test earthquakes, at their USGS position</p>
+<ul class="key"><li><i class="m m-o"></i>Detected, 40</li><li><i class="m m-h"></i>Missed, 10</li><li><i class="m m-t"></i>Stations</li></ul>
+<img src="../../assets/quake-map.svg" width="2220" height="1976" loading="lazy" alt="Map of Colombia and its neighbours with 40 detected earthquakes in yellow, 10 missed ones as hollow circles, five of them in southern Panama, and 29 stations as small triangles">
+<figcaption>Three more stations, in Jamaica and Hispaniola, are outside the map.</figcaption></figure>
+<div class="arch"><h2 class="sub">Architecture</h2><ol class="flow" style="--n:6"><li><b>SeedLink client</b><span>32 public stations, over raw sockets</span></li><li><b>Redpanda</b><span>durable log with the Kafka API</span></li><li><b>NumPy + SciPy</b><span>wave arrivals and location</span></li><li><b>SQLite</b><span>results and position in the log, in one transaction</span></li><li><b>Azure + Terraform</b><span>one 1 GB machine, no open ports</span></li><li><b>GitHub Pages</b><span>live map, refreshed every minute</span></li></ol></div>
+<div class="dec"><h2 class="sub">Trade-offs</h2><dl><dt>Built to be killed at any moment</dt><dd>Results, filter state and position in the log are saved together or not at all. After 8 forced kills, the output was identical to a run without interruptions. In exchange, a single detector does all the work.</dd><dt>A server that nobody connects to</dt><dd>Every minute it publishes one small file, and the map reads that file. The page still opens if the server is down, but it can be more than a minute behind.</dd><dt>Answer early, correct later</dt><dd>The first alert uses few stations: 12 of 40 were more than 100 km off, and 10 of those were corrected as more data arrived. Every version is stored, so they can be compared.</dd></dl></div>
+<div class="lim"><h2 class="sub">Limits</h2><p>It is a study project, not an early-warning system, and it does not estimate magnitude.</p><p>Earthquakes that overlap are its main weakness: it took an M7.5 that came 33 seconds after an M7.2 for its echo.</p><p>It has run on Azure since 23 December 2026, too short a time to claim an uptime.</p></div>
+</article>
+<nav class="next" aria-label="Next project"><p class="soft">Next project</p><p class="n"><a href="../../cases/aquaguardian/">AquaGuardian v2</a></p><p>How can a fish farm log the water quality of its ponds and be alerted when a reading is abnormal?</p></nav>
+</div>
+<section id="contact" class="wrap contact"><h2>Contact</h2>
+<p>If you have a junior role in back end, Python or data, or a technical problem to discuss, write to me.</p>
+<div class="cta"><a class="btn main" href="mailto:zacostadelaasuncion@gmail.com">Email me</a><a class="btn" href="../../assets/cv/Zahir_Acosta_De_La_Asuncion_CV.pdf" download>Download my CV (PDF)</a><a class="btn" href="https://www.linkedin.com/in/zahiracosta" rel="me noopener">LinkedIn</a></div>
+<p class="correo" role="status" hidden></p>
+<address><a href="mailto:zacostadelaasuncion@gmail.com">zacostadelaasuncion@gmail.com</a><span class="soft">Spanish (native), English (C2), German (beginner)</span></address></section>
+</main>
+<footer><div class="wrap"><span>Updated December 2026</span><a href="https://github.com/maxtrosy/maxtrosy.github.io" rel="noopener">Source of this site</a><a href="../../assets/figures.json">Data behind the charts</a></div></footer>
+<script src="../../assets/chart.js" defer></script>
+<script src="../../assets/plan.js" defer></script>
+<script src="../../assets/live.js" defer></script>
+<script src="../../assets/mail.js" defer></script>
+</body>
+</html>
