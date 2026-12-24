@@ -71,6 +71,8 @@ section>h2+p{margin-top:1rem}
 .key li{display:flex;align-items:center;gap:.55rem;font-size:1rem}
 .m{display:block;width:14px;height:14px;border-radius:50%;flex:none}
 .m-o{background:var(--accent)}.m-h{background:var(--ground);border:3px solid var(--text)}.m-r{background:var(--dim)}.m-g{background:var(--dim);border-radius:0;width:11px;height:11px;rotate:45deg}
+.m-t{width:0;height:0;border-radius:0;border:7px solid transparent;border-top:0;border-bottom:12px solid var(--soft)}
+.nido img{display:block;width:100%;height:auto}.nido figcaption{margin-top:.8rem}
 .dots .row{display:grid;grid-template-columns:7.2rem 1fr;align-items:center;height:3.1rem}
 .dots .t{position:relative;height:100%;margin-right:.5rem;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat}
 .dots .t .m{position:absolute;top:50%;translate:-50% -50%}
@@ -127,6 +129,7 @@ footer a{color:var(--text);padding-block:.3rem}
 
 @media (min-width:60rem){
 .hero{align-items:start}.hero>div{padding-top:2.25rem}
+.nido header,.nido .res{grid-column:1/7}.nido figure{grid-column:7/-1;grid-row:1/span 2}.nido .res{align-self:end}.nido .dec{grid-column:1/8}.nido .lim{grid-column:8/-1}
 .crash header{grid-column:1/6}.crash figure{grid-column:6/-1}
 .crash .dec,.aqua .dec{grid-column:1/8}.crash .lim,.aqua .lim{grid-column:8/-1}
 .power header{grid-column:1/8}.power .phases{grid-column:8/-1;align-self:end}.power .dec{grid-column:6/-1;grid-row:4}.power .lim{grid-column:1/6;grid-row:4}
