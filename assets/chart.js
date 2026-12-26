@@ -4,7 +4,7 @@
   if (!plot) return;
   var serie = JSON.parse(document.getElementById('serie').textContent);
   var out = document.getElementById('lectura'), cur = plot.querySelector('.cur');
-  var lang = document.documentElement.lang, i = Number(plot.dataset.pico), top = 1600;
+  var lang = document.documentElement.lang, i = Number(plot.dataset.pico), top = Number(plot.dataset.tope);
   var mes = new Intl.DateTimeFormat(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   function pintar(k) {
     i = Math.max(0, Math.min(serie.length - 1, k));
